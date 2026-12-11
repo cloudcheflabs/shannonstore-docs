@@ -104,7 +104,7 @@ class AccessKeyRecord {
 
 Short-lived credentials minted by `AssumeRole`-style STS flow. Distinct prefix (`ASIA`) so the dispatch path treats them differently:
 
-- Each temp credential is bound to a parent (long-lived) access key — the parent's authorizations are inherited.
+- Each temp credential is bound to a parent (long-lived) access key — the parent's authorizations are inherited, and narrowed by the [session policy](auth-authz.md#session-policies-credential-vending) when `AssumeRole` was called with one.
 - The S3 dispatch requires the matching `x-amz-security-token` on every request; missing or wrong token → 401.
 - Lifetime is bounded by `shannonstore.api.sts.default.session.duration.seconds` (default per `ApiConfig`); the cleanup thread evicts expired entries every `cleanupIntervalMs`.
 - Temp creds are excluded from on-disk persistence by default but are included in the sync snapshot so an STS session minted on one API node can authenticate on another (subject to clock-skew tolerance).
