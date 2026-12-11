@@ -64,6 +64,7 @@ nav:
       - "Performance Optimization": features/performance.md
       - "Maintenance Mode": features/maintenance.md
       - "Backup & Restore": features/backup.md
+      - "License": features/license.md
       - "Configuration Management": features/configuration.md
       - "Network & Internal Communication": features/network.md
       - "HTTP Protocols & Client Tuning": features/http-protocols.md
