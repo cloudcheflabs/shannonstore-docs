@@ -1141,6 +1141,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#names-that-belong-to-a-local-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names that belong to a local account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#group-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1857,6 +1868,14 @@ path as a permanent access key — only where the group list came from differs.<
 to persist; your directory is the record. Creating an account for each person who
 ever signed in would put them all in the IAM list and in the replicated snapshot,
 and removing them from the directory would leave the copy behind.</p>
+<h3 id="names-that-belong-to-a-local-account">Names that belong to a local account</h3>
+<p>A federated name that is also the name of a local IAM user of the cluster (compared without
+regard to case) is <strong>refused</strong>: the console sign-in fails with a message saying so, and
+<code>AssumeRoleWithWebIdentity</code> / <code>AssumeRoleWithSAML</code> / <code>AssumeRoleWithLDAPIdentity</code> answer
+<code>403 AccessDenied</code>. A session under that name would be taken for the local account by everything
+that goes by name (the account's own keys, audit records), while being a different person.
+Sign in with the local account's password instead, or have an administrator rename or remove the
+local account. Releases before 1.1.0 issued the session.</p>
 <h3 id="group-mapping">Group mapping</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">shannonstore.sso.group.mappings</span><span class="o">=</span><span class="s">storage-admins:ss-admins,storage-readers:ss-readers</span>
 </code></pre></div>

@@ -3321,6 +3321,16 @@ upgraded cluster behaves the same until a key is changed.</p>
 <td>Address the S3 port and the node-to-node port listen on. Empty = every interface. Set it to one of the host's addresses (or its name) to keep these ports off the other interfaces; clients and peers must then use that address. Applies to API and data nodes.</td>
 </tr>
 <tr>
+<td><code>shannonstore.network.auth.mode</code></td>
+<td><code>required</code></td>
+<td>Authentication of node-to-node connections (the API node's internal port and the data node port). <code>required</code>: a connection must prove it holds the cluster's master key before any message is accepted; anything else is closed. <code>permissive</code>: nodes that take part are authenticated, nodes that do not are still served — only while upgrading a cluster from a release without this key. <code>off</code>: no authentication. An unknown value is treated as <code>required</code>. See <a href="../../installation/installation/#node-to-node-authentication">Node-to-node authentication</a>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.auth.handshake.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>How long one step of that handshake may take, in milliseconds, before the connection is given up (<code>required</code>) or used unauthenticated (<code>permissive</code>).</td>
+</tr>
+<tr>
 <td><code>shannonstore.api.admin.bind.address</code></td>
 <td>(empty)</td>
 <td>Address the Admin REST/UI port listens on. Empty = every interface.</td>

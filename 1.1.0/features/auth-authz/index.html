@@ -1156,6 +1156,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#when-sessions-and-credentials-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When sessions and credentials end
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1952,6 +1963,35 @@
 <p>The handler then enforces the admin-only gate and, in addition, blocks any request from a user whose <code>requirePasswordChange</code> flag is still true. Administrator-only: backup and restore, server logs, KMS, SSO, STS, notification and site-replication settings, bucket configuration documents, storage-class and rebalance changes, every maintenance switch and every IAM write. The object-browser routes are open to every signed-in user but evaluated against that user's IAM policies exactly as S3 requests are (<code>s3:ListBucket</code>, <code>s3:GetObject</code>, <code>s3:PutObject</code>, <code>s3:DeleteObject</code>, <code>s3:CreateBucket</code>). See the <a href="../../operations/admin-rest-api/">Admin REST API</a> for the full list.</p>
 <p>Routes that let one API node answer for another (<code>targetHost</code> / <code>targetPort</code>) accept only registered cluster nodes, so the admin port cannot be used to make the server call — and send the caller's token to — an arbitrary host.</p>
 <h3 id="default-credential-gate">Default-credential gate</h3>
+<h3 id="when-sessions-and-credentials-end">When sessions and credentials end</h3>
+<p>What was issued to an account stops working when the account's standing changes, on every API node:</p>
+<ul>
+<li><strong>Password change.</strong> Changing a password ends that user's other console sessions at once (access
+  and refresh tokens). The session that made the change keeps working, and the answer to
+  <code>POST /admin/auth/change-password</code> carries a new session (<code>token</code>, <code>refreshToken</code>) to continue
+  with. A reset by an administrator (<a href="../admin-password-recovery/">password recovery</a>) ends all of
+  the user's sessions.</li>
+<li><strong>Deleted user.</strong> Its tokens are refused on the next request, and stay refused if a user with
+  the same name is created later.</li>
+<li><strong>Deleted, deactivated or expired access key.</strong> The key is refused, and so is everything issued
+  from it: STS temporary credentials (checked on every request, whatever a bucket policy allows)
+  and the bearer token returned when the key was created. That token is not a login session, so a
+  password change does not end it.</li>
+</ul>
+<p>Limits to know:</p>
+<ul>
+<li><strong>Logout and refresh are per API node.</strong> The list of logged-out access tokens and the refresh
+  tokens live in the memory of the node that issued them. Behind a load balancer, an access token
+  that was logged out is still accepted by the other API nodes until it expires (15 minutes by
+  default), and a refresh token is honoured only by the node that issued it; both are lost when
+  that node restarts. A password change or a deleted user, by contrast, takes effect on every node.</li>
+<li><strong>A federated (SSO) console session is not re-checked against the directory.</strong> It lasts until its
+  access token expires (15 minutes by default) and has no refresh token, so disabling someone in
+  the identity provider takes effect at their next sign-in, not immediately.</li>
+<li><strong>Ending sessions goes by the clock of the node that handled the change.</strong> Keep the nodes'
+  clocks in sync; a session issued on a node whose clock runs ahead can outlive a password change
+  by that difference.</li>
+</ul>
 <p>The very first start materializes <code>admin / admin</code> with <code>requirePasswordChange = true</code>. While the flag is set, <strong>every privileged path returns 403</strong> — admin UI navigation, IAM mutation, access-key issuance, even the S3 control plane through the admin REST. The only callable endpoint is <code>POST /admin/auth/change-password</code>, which clears the flag once the caller proves they know the current password and supplies a new one that differs from it.</p>
 <p>See <a href="../admin-password-recovery/">Admin Password Recovery</a> for the out-of-band recovery channel when the admin password is forgotten.</p>
 <h2 id="s3-api-authentication">S3 API authentication</h2>

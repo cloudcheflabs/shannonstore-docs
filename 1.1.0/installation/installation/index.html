@@ -688,6 +688,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#node-to-node-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node-to-node authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verifying-the-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1924,6 +1935,30 @@ startup log says which provider is in use:</p>
 are used. Data is readable either way.</p>
 <h3 id="stopping-individual-roles">Stopping individual roles</h3>
 <p>Each <code>start-*.sh</code> writes a PID file under <code>bin/</code>, and a matching <code>stop-*.sh</code> reads it to shut the process down gracefully. Use these in your service manager (systemd, k8s lifecycle hooks, etc.) instead of sending raw signals.</p>
+<h2 id="node-to-node-authentication">Node-to-node authentication</h2>
+<p>API nodes and data nodes talk to each other on internal ports (the API node's internal port and
+the data node port). A connection on those ports has to prove that it holds the cluster's master
+key before the node accepts any message from it — both sides prove it to each other, with an
+HMAC challenge-response whose key is derived from <code>SHANNONSTORE_MASTER_KEY</code>. A connection that
+has not done so is closed on its first message, so reaching the port is not enough to change
+metadata, delete data or read credentials.</p>
+<ul>
+<li><strong>Every node must be started with the same <code>SHANNONSTORE_MASTER_KEY</code>.</strong> A node with a different
+  key is refused by the others; its log says
+  <code>failed node-to-node authentication (it holds a different master key)</code>.</li>
+<li>This authenticates connections; it does not encrypt them. Keep the internal ports on a private
+  network (<code>shannonstore.network.bind.address</code>, firewall) as before.</li>
+<li>The mode is <code>shannonstore.network.auth.mode</code>, <code>required</code> by default.</li>
+</ul>
+<p><strong>Upgrading a cluster from a release that does not have this</strong> (1.0.0): nodes of the old release
+do not take part in the handshake, so a <code>required</code> node would refuse them.</p>
+<ol>
+<li>Set <code>shannonstore.network.auth.mode=permissive</code> in the configuration of every node.</li>
+<li>Upgrade and restart the nodes one at a time. While the cluster is mixed, a new connection to a
+   node of the old release waits out the handshake timeout once (10 seconds by default).</li>
+<li>When every node runs the new release, set the mode back to <code>required</code> and restart the nodes
+   one at a time.</li>
+</ol>
 <h2 id="verifying-the-cluster">Verifying the Cluster</h2>
 <p>Once nodes are up, the admin port exposes a health endpoint:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl http://localhost:8888/admin/health
