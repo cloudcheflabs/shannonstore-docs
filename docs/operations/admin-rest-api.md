@@ -52,7 +52,7 @@ Everything the [Admin UI](admin-ui.md) does goes through this REST API on the AP
 | GET | `/admin/nodes/api`, `/admin/nodes/data` | user | Registered nodes with their payload (ports, disks, labels) |
 | GET | `/admin/monitoring/metrics?startTs=&endTs=` | user | Per-node metrics history (served by the leader) |
 | GET | `/admin/cluster/zookeeper[?targetHost&targetPort]` | user | ZooKeeper servers, quorum and the answering node's session |
-| GET | `/admin/cluster/hrw[?targetHost&targetPort]` | user | One API node's HRW ownership counts |
+| GET | `/admin/cluster/hrw[?targetHost&targetPort]` | user | One API node's HRW ownership counts. The counts are reused for `shannonstore.api.hrw.status.cache.ms`; `computedAt` is when they were taken |
 | GET | `/admin/logs/tail?lines=&offset=[&targetHost&targetPort&nodeType]` | admin | Tail a node's log |
 
 ## Maintenance and workers — `/admin/maintenance`, `/admin/rebalance`
@@ -83,10 +83,10 @@ Open to users, limited by their IAM policies. Data-changing calls answer `503` d
 
 | Method | Path | Required permission | Purpose |
 |---|---|---|---|
-| GET | `/admin/browser/buckets` | `s3:ListBucket` per bucket | Buckets the caller may list, with `objectCount`, `totalSizeBytes`, `versioning` |
+| GET | `/admin/browser/buckets[?search=&offset=&limit=]` | `s3:ListBucket` per bucket | Buckets the caller may list, with `objectCount`, `totalSizeBytes`, `versioning`, as an array. With any of the parameters: one page in name order as `{"buckets","total","offset","limit"}` (`limit` default 50, at most 500; `search` matches any part of the name; `total` counts what the caller may list and the search matches) |
 | POST | `/admin/browser/buckets` | `s3:CreateBucket` | `{"name","versioning"}`; S3 naming rules, `409` if it exists |
 | DELETE | `/admin/browser/buckets/{bucket}` | admin | `409` while it holds objects, `404` if missing |
-| GET | `/admin/browser/objects/{bucket}` | `s3:ListBucket` | Current objects with their metadata |
+| GET | `/admin/browser/objects/{bucket}[?prefix=&delimiter=&maxKeys=&marker=]` | `s3:ListBucket` | Current objects with their metadata, as an array of the whole bucket. With any of the parameters: one page in key order as `{"objects","commonPrefixes","truncated","nextMarker"}`, paged like S3 ListObjects (`maxKeys` default 200, at most 1000; send `nextMarker` back as `marker`) |
 | DELETE | `/admin/browser/objects/{bucket}/{key}[?versionId=]` | `s3:DeleteObject` | Delete (a delete marker on a versioned bucket) |
 | POST | `/admin/browser/upload/{bucket}/{key}` | `s3:PutObject` | Body = object bytes, `Content-Type` = object type |
 | GET | `/admin/browser/download/{bucket}/{key}` | `s3:GetObject` | Object bytes; `409` for SSE-C objects, `404` if missing |
@@ -177,7 +177,7 @@ Unknown users, groups and policies in these calls answer `404`.
 | GET / POST | `/admin/backup/config` | Settings (`secretKeySet` instead of the secret) / update — an invalid cron, or enabling without endpoint, bucket and credentials, answers `{"status":"error","message"}` |
 | POST | `/admin/backup/test-connection` | Probe the target with optional unsaved overrides |
 | POST | `/admin/backup/run` | Start a backup in the background → `{"status":"started"}`; `409` while one runs |
-| GET | `/admin/backup/history` | `inProgress` and recent runs |
+| GET | `/admin/backup/history[?offset=&limit=]` | `inProgress`, the newest 50 runs in `entries`, and `total` (runs the leader remembers). With `offset` / `limit`: that page of runs, newest first (`limit` at most 500) |
 | POST | `/admin/restore` | `{"backupId"}` → staging starts in the background |
 | GET | `/admin/restore/status` | `inProgress` (backup id) and the `last` restore report |
 

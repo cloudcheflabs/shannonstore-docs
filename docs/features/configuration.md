@@ -299,8 +299,9 @@ config (Admin UI → Event Notifications), **not** here.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `shannonstore.api.rebalance.enabled` | `false` | Present in the shipped file, but `RebalanceService.loadEnabledStateOrDefault()` does not read this key — it hardcodes `false` whenever no state file exists yet (or if the state file can't be parsed), and afterwards only the persisted `rebalance.state.file` toggle matters. In practice this key currently has no effect; the worker is always disabled until switched on from the Admin UI. |
+| `shannonstore.api.rebalance.enabled` | `false` | Whether the rebalance worker is on the **first** time a node starts (no state file yet, or one that cannot be parsed). After that the toggle saved in `rebalance.state.file` from the admin UI decides. Before 1.1.0 this key was not read and the first-start state was always off. |
 | `shannonstore.api.rebalance.state.file` | `${shannonstore.base.data.dir}/rebalance-state.json` | Where the runtime rebalance toggle is persisted (survives restart), one file per node. |
+| `shannonstore.api.rebalance.interval.ms` | `3600000` | How often the rebalance worker runs a cycle when it is enabled (ms). |
 
 ---
 
@@ -394,6 +395,40 @@ Most operators set the runtime backup values (enabled, endpoint, bucket, keys) f
 | `shannonstore.backup.tick.interval.seconds` | `60` | How often (seconds) the backup ticker wakes to evaluate (interval, leader, enabled). |
 | `shannonstore.backup.history.cap` | `200` | Cap on the in-memory recent-history list shown in the Admin UI. The S3-side history index is independent and trimmed by retention days. |
 | `shannonstore.backup.rpc.timeout.ms` | `1800000` (30 min) | Per-data-node fan-out timeout (ms) for a backup run request; long because a full snapshot of a chunk store can take a while. |
+
+---
+
+### Keys added in 1.1.0
+
+These values were fixed in the code before 1.1.0. Each default is the value that was built in, so an
+upgraded cluster behaves the same until a key is changed.
+
+| Property | Default | Description |
+| --- | --- | --- |
+| `shannonstore.network.bind.address` | (empty) | Address the S3 port and the node-to-node port listen on. Empty = every interface. Set it to one of the host's addresses (or its name) to keep these ports off the other interfaces; clients and peers must then use that address. Applies to API and data nodes. |
+| `shannonstore.api.admin.bind.address` | (empty) | Address the Admin REST/UI port listens on. Empty = every interface. |
+| `shannonstore.api.admin.netty.boss.threads` | `1` | Accept threads of the Admin port. |
+| `shannonstore.api.admin.netty.worker.threads` | `0` | I/O threads of the Admin port. `0` = Netty's default (2 × cores). |
+| `shannonstore.api.s3.region` | `us-east-1` | Region name the S3 API reports (`x-amz-bucket-region`, `GetBucketLocation`, event records). Clients that verify the bucket region must be configured with the same name. |
+| `shannonstore.api.s3.presigned.clock.skew.ms` | `60000` | How far a presigned URL's start time may lie in the future before it is refused. |
+| `shannonstore.api.s3.get.part.fetch.max.attempts` | `5` | Attempts to read one part of an object during GET before the request fails. |
+| `shannonstore.api.metadata.replication.async.threads` | `4` | Threads that push metadata changes to replicas in the asynchronous replication modes. |
+| `shannonstore.api.part.buffer.rocksdb.max.open.files` | `32` | `max_open_files` of the part buffer's RocksDB. `-1` = unlimited. |
+| `shannonstore.api.part.buffer.flushed.cleanup.grace.ms` | `60000` | Time between a part reaching the data nodes and its buffered copy being deleted. Too short can fail a GET that started on the buffered copy. |
+| `shannonstore.api.placement.min.available.bytes` | `104857600` | A disk with less free space than this is not chosen for new shards. |
+| `shannonstore.api.tiering.cleanup.max.attempts` | `6` | Attempts to delete the hot copy of an object after it moved to a colder tier. |
+| `shannonstore.api.tiering.cleanup.backoff.base.ms` | `5000` | First delay between those attempts; it doubles each time. |
+| `shannonstore.api.iam.access.key.jwt.default.lifetime.ms` | `31536000000` | Lifetime of the token inside a downloaded access-key file when none is given (365 days). |
+| `shannonstore.api.notification.kafka.max.block.ms` | `10000` | Kafka event target: how long a send may block waiting for metadata or buffer space. |
+| `shannonstore.api.notification.kafka.request.timeout.ms` | `10000` | Kafka event target: broker request timeout. |
+| `shannonstore.api.notification.kafka.delivery.timeout.ms` | `15000` | Kafka event target: total time allowed for one record, retries included. |
+| `shannonstore.api.notification.kafka.send.timeout.ms` | `10000` | Kafka event target: how long the dispatcher waits for the send result. |
+| `shannonstore.api.notification.kafka.close.timeout.ms` | `5000` | Kafka event target: how long closing the producer may take. |
+| `shannonstore.api.hrw.status.cache.ms` | `30000` | How long an API node reuses the entry counts shown on the admin HRW page. Computing them scans the node's whole metadata index. `0` = scan on every request. |
+
+1.1.0 also applies keys that existed but were not read everywhere: the inter-node socket buffers
+(`shannonstore.network.socket.send.buffer` / `recv.buffer`) on listening sockets, and on data nodes the
+NIO write timeout, the NIO client timeouts, the log ring-buffer capacity and the KMS key sync retries.
 
 ---
 
