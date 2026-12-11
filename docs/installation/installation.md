@@ -122,6 +122,31 @@ are used. Data is readable either way.
 
 Each `start-*.sh` writes a PID file under `bin/`, and a matching `stop-*.sh` reads it to shut the process down gracefully. Use these in your service manager (systemd, k8s lifecycle hooks, etc.) instead of sending raw signals.
 
+## Node-to-node authentication
+
+API nodes and data nodes talk to each other on internal ports (the API node's internal port and
+the data node port). A connection on those ports has to prove that it holds the cluster's master
+key before the node accepts any message from it — both sides prove it to each other, with an
+HMAC challenge-response whose key is derived from `SHANNONSTORE_MASTER_KEY`. A connection that
+has not done so is closed on its first message, so reaching the port is not enough to change
+metadata, delete data or read credentials.
+
+- **Every node must be started with the same `SHANNONSTORE_MASTER_KEY`.** A node with a different
+  key is refused by the others; its log says
+  `failed node-to-node authentication (it holds a different master key)`.
+- This authenticates connections; it does not encrypt them. Keep the internal ports on a private
+  network (`shannonstore.network.bind.address`, firewall) as before.
+- The mode is `shannonstore.network.auth.mode`, `required` by default.
+
+**Upgrading a cluster from a release that does not have this** (1.0.0): nodes of the old release
+do not take part in the handshake, so a `required` node would refuse them.
+
+1. Set `shannonstore.network.auth.mode=permissive` in the configuration of every node.
+2. Upgrade and restart the nodes one at a time. While the cluster is mixed, a new connection to a
+   node of the old release waits out the handshake timeout once (10 seconds by default).
+3. When every node runs the new release, set the mode back to `required` and restart the nodes
+   one at a time.
+
 ## Verifying the Cluster
 
 Once nodes are up, the admin port exposes a health endpoint:

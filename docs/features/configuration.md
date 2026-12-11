@@ -407,6 +407,8 @@ upgraded cluster behaves the same until a key is changed.
 | Property | Default | Description |
 | --- | --- | --- |
 | `shannonstore.network.bind.address` | (empty) | Address the S3 port and the node-to-node port listen on. Empty = every interface. Set it to one of the host's addresses (or its name) to keep these ports off the other interfaces; clients and peers must then use that address. Applies to API and data nodes. |
+| `shannonstore.network.auth.mode` | `required` | Authentication of node-to-node connections (the API node's internal port and the data node port). `required`: a connection must prove it holds the cluster's master key before any message is accepted; anything else is closed. `permissive`: nodes that take part are authenticated, nodes that do not are still served — only while upgrading a cluster from a release without this key. `off`: no authentication. An unknown value is treated as `required`. See [Node-to-node authentication](../installation/installation.md#node-to-node-authentication). |
+| `shannonstore.network.auth.handshake.timeout.ms` | `10000` | How long one step of that handshake may take, in milliseconds, before the connection is given up (`required`) or used unauthenticated (`permissive`). |
 | `shannonstore.api.admin.bind.address` | (empty) | Address the Admin REST/UI port listens on. Empty = every interface. |
 | `shannonstore.api.admin.netty.boss.threads` | `1` | Accept threads of the Admin port. |
 | `shannonstore.api.admin.netty.worker.threads` | `0` | I/O threads of the Admin port. `0` = Netty's default (2 × cores). |
