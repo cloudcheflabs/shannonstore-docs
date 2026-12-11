@@ -69,6 +69,22 @@ Routes that let one API node answer for another (`targetHost` / `targetPort`) ac
 
 ### Default-credential gate
 
+### When sessions and credentials end
+
+What was issued to an account stops working when the account's standing changes, on every API node:
+
+- **Password change.** Changing a password ends that user's other console sessions at once (access
+  and refresh tokens). The session that made the change keeps working, and the answer to
+  `POST /admin/auth/change-password` carries a new session (`token`, `refreshToken`) to continue
+  with. A reset by an administrator ([password recovery](admin-password-recovery.md)) ends all of
+  the user's sessions.
+- **Deleted user.** Its tokens are refused on the next request, and stay refused if a user with
+  the same name is created later.
+- **Deleted, deactivated or expired access key.** The key is refused, and so is everything issued
+  from it: STS temporary credentials (checked on every request, whatever a bucket policy allows)
+  and the bearer token returned when the key was created. That token is not a login session, so a
+  password change does not end it.
+
 The very first start materializes `admin / admin` with `requirePasswordChange = true`. While the flag is set, **every privileged path returns 403** — admin UI navigation, IAM mutation, access-key issuance, even the S3 control plane through the admin REST. The only callable endpoint is `POST /admin/auth/change-password`, which clears the flag once the caller proves they know the current password and supplies a new one that differs from it.
 
 See [Admin Password Recovery](admin-password-recovery.md) for the out-of-band recovery channel when the admin password is forgotten.
