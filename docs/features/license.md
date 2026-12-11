@@ -25,6 +25,8 @@ Enter it in either of two ways:
   API nodes. It is applied at startup when it is newer than the key the cluster already holds, so a
   key entered in the console later is not undone by a restart.
 
+- **From the command line** — `ssc admin license set ALIAS FILE` (or `-` for stdin), see [ssc](../operations/ssc.md).
+
 The key is not shown back by the console or the status API.
 
 ## When the evaluation or a key runs out

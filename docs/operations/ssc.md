@@ -121,6 +121,8 @@ ssc admin logout prod
 | `ssc admin rebalance status\|enable\|disable\|run ALIAS` | Shard rebalancing. |
 | `ssc admin user ls ALIAS`, `group ls`, `policy ls` | [IAM](../features/iam.md) users, groups and policies. |
 | `ssc admin key create ALIAS --user USER` | Issue an access key. The secret is printed once. |
+| `ssc admin license ALIAS` | License status: evaluation, licensed or expired, and days left. See [License](../features/license.md). |
+| `ssc admin license set ALIAS FILE\|-` | Enter a license key, read from a file or stdin (never from the command line, where it would stay in the shell history). |
 | `ssc admin get ALIAS /admin/PATH` | Any GET endpoint of the [Admin REST API](admin-rest-api.md). |
 | `ssc admin post ALIAS /admin/PATH [JSON]` | Any POST endpoint. |
 | `ssc admin delete ALIAS /admin/PATH` | Any DELETE endpoint. |
