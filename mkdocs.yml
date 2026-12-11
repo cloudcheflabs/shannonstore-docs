@@ -71,6 +71,7 @@ nav:
       - "Cluster Operations": operations/operations.md
       - "Admin UI Guide": operations/admin-ui.md
       - "Admin REST API": operations/admin-rest-api.md
+      - "Command-Line Client (ssc)": operations/ssc.md
       - "Nginx Reverse Proxy": operations/nginx-proxy.md
 
 
