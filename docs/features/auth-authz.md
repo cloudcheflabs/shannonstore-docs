@@ -157,11 +157,75 @@ The handler mints a new `AccessKeyRecord` with the `ASIA` prefix, returns the AW
 Lifetime rules:
 
 - `DurationSeconds` defaults to `shannonstore.api.sts.default.session.duration.seconds` (3600) when omitted, and is always clamped to the AWS-compatible range `[900, 43200]` seconds regardless of what the client requests.
-- The temp credential is bound to the *parent* access key — every S3 call must carry the security token and the parent's authorizations propagate.
+- The temp credential is bound to the *parent* access key — every S3 call must carry the security token, and the request is judged with the parent's authorizations, narrowed by the session policy when one was passed (below).
 - A cleanup thread evicts expired temp credentials every `cleanupIntervalMs`.
 - Temp creds are excluded from regular at-rest persistence by default but ride the IAM sync snapshot so other API nodes see them quickly.
 
 The STS path is pre-synced — the credentials are pushed to peer API nodes *before* the response goes back to the client. This avoids the race where a worker hands the freshly issued ASIA to a co-process that hits a different API node before the credential has propagated.
+
+### Session policies (credential vending)
+
+`AssumeRole` — and the federated `AssumeRoleWithWebIdentity` / `AssumeRoleWithSAML` / `AssumeRoleWithLDAPIdentity` — accept the
+`Policy` parameter: an inline policy document that limits what the issued credentials may do. This is how a catalog
+(Apache Polaris, for example) hands a query engine credentials for one table's path and nothing else.
+
+A request made with such credentials is allowed only when **both** hold:
+
+1. the identity behind them is allowed (the parent access key's user policies, or the bucket policy), and
+2. the session policy allows it.
+
+A `Deny` in the session policy always wins. The session policy can only narrow — an allow-all session policy gives the
+session exactly the parent's permissions, never more.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::lake/warehouse/sales/orders/*" },
+    { "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::lake",
+      "Condition": { "StringLike": { "s3:prefix": ["warehouse/sales/orders/*"] } } },
+    { "Effect": "Allow", "Action": "s3:GetBucketLocation", "Resource": "arn:aws:s3:::lake" }
+  ]
+}
+```
+
+With this policy the session reads, writes and lists under `warehouse/sales/orders/` and is answered `403 AccessDenied`
+for another table's path, for a listing of the whole bucket or of a parent prefix, for another bucket, and for every
+bucket-level change.
+
+What a session policy may contain:
+
+| Element | Supported |
+| --- | --- |
+| `Effect` | `Allow`, `Deny` |
+| `Action` / `NotAction` | S3 action names, `*` and `?` wildcards, matched without regard to case |
+| `Resource` / `NotResource` | `arn:aws:s3:::bucket`, `arn:aws:s3:::bucket/key`, `*` and `?` wildcards |
+| `Condition` | `StringEquals`, `StringLike`, `StringNotEquals`, `StringNotLike`, each also as `…IfExists`, on the keys `s3:prefix` and `s3:delimiter` |
+
+Rules worth knowing:
+
+- **Listings.** `s3:prefix` is the `prefix` parameter of ListObjects, ListObjectVersions and ListMultipartUploads. A
+  listing sent without a prefix asks for the whole bucket and is treated as the empty prefix, so it does not pass a
+  condition that names a path. `HeadBucket` is judged as `s3:ListBucket` but carries no prefix, so an `Allow` that
+  depends on `s3:prefix` does not permit it.
+- **Multi-object delete.** Each key is judged separately. Keys outside the policy come back as `AccessDenied` entries
+  in the response and the others are deleted.
+- **Copies.** `CopyObject` and `UploadPartCopy` need `s3:PutObject` on the destination **and** `s3:GetObject` on the
+  source — for permanent access keys as well as for sessions.
+- **A policy that cannot be enforced is refused, not ignored.** A document that is not a valid policy is answered
+  `400 MalformedPolicyDocument`; one longer than `shannonstore.api.sts.session.policy.max.chars` (2048, the AWS limit)
+  `400 PackedPolicyTooLarge`; `PolicyArns` (managed policies, which do not exist here) `400 InvalidParameterValue`.
+- **Unknown conditions narrow.** A statement with a condition operator or key outside the table above is skipped when
+  it is an `Allow` and applied when it is a `Deny`.
+- **Roles.** There are no IAM roles or trust policies. `RoleArn` is accepted and echoed in the response; the session
+  always belongs to the access key that signed the call. Temporary credentials cannot call `AssumeRole` themselves.
+
+The admin API lists each live session with `scoped` and, for a scoped one, its `sessionPolicy`
+(`GET /admin/sts/sessions`).
 
 ## S3 authorization flow
 
