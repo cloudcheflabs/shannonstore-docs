@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://cloudcheflabs.github.io/shannonstore-docs/1.1.0/features/configuration/">
       
       
-        <link rel="prev" href="../backup/">
+        <link rel="prev" href="../license/">
       
       
         <link rel="next" href="../network/">
@@ -1318,6 +1318,34 @@
     
   
     Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
   
 
     
@@ -3115,6 +3143,16 @@ config (Admin UI → Event Notifications), <strong>not</strong> here.</p>
 <td><code>shannonstore.api.sts.session.policy.max.chars</code></td>
 <td><code>2048</code></td>
 <td>Largest inline session policy (<code>Policy</code> of <code>AssumeRole</code>) accepted, in characters. A longer one is refused with <code>PackedPolicyTooLarge</code>. 2048 is the AWS limit; raise it only for a catalog that sends longer policies. Added in 1.1.0.</td>
+</tr>
+<tr>
+<td><code>shannonstore.license.key</code></td>
+<td>empty</td>
+<td>License key given at install time (API nodes). Applied at startup when genuine, unexpired and newer than the key the cluster holds. Empty: the 30-day evaluation, or the key already entered. See <a href="../license/">License</a>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.license.test.evaluation.ms</code></td>
+<td><code>0</code></td>
+<td><strong>Tests only.</strong> Shortens the evaluation, in milliseconds (capped at 30 days; it cannot lengthen it). Leave at <code>0</code>.</td>
 </tr>
 <tr>
 <td><code>shannonstore.api.metadata.rpc.read.timeout.seconds</code></td>

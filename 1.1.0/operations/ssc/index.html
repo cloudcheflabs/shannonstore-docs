@@ -1333,6 +1333,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../features/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../features/configuration/" class="md-nav__link">
         
   
@@ -1978,6 +2006,14 @@
 <tr>
 <td><code>ssc admin key create ALIAS --user USER</code></td>
 <td>Issue an access key. The secret is printed once.</td>
+</tr>
+<tr>
+<td><code>ssc admin license ALIAS</code></td>
+<td>License status: evaluation, licensed or expired, and days left. See <a href="../../features/license/">License</a>.</td>
+</tr>
+<tr>
+<td><code>ssc admin license set ALIAS FILE\|-</code></td>
+<td>Enter a license key, read from a file or stdin (never from the command line, where it would stay in the shell history).</td>
 </tr>
 <tr>
 <td><code>ssc admin get ALIAS /admin/PATH</code></td>
