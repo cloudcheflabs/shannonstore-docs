@@ -1,0 +1,2211 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/shannonstore-docs/1.1.0/features/network/">
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../http-protocols/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/shannonstore-logo-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Network & Internal Communication - ShannonStore</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#network-internal-communication" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ShannonStore" class="md-header__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ShannonStore
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Network & Internal Communication
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../s3-compatible-api/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ShannonStore" class="md-nav__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    ShannonStore
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ShannonStore Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s3-compatible-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Compatible API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage-classes-tiering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage Classes & Tiering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-counters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Counters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../event-notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Event Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erasure Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../placement-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & Key Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth-authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication & Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../worm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Lock (WORM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disk-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disk Repair Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-disk-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Disk Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network & Internal Communication
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network & Internal Communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#s3-client-plane-port-8080" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 client plane (port 8080)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-plane-port-8888" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin plane (port 8888)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-nio-plane-port-9090" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal NIO plane (port 9090)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Internal NIO plane (port 9090)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connection-pooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection pooling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compression-on-the-internal-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression on the internal plane
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thread-pool-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread-pool isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firewall-and-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall and routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocols & Client Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/ssc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-Line Client (ssc)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="network-internal-communication">Network &amp; Internal Communication</h1>
+<p>Three traffic planes leave a ShannonStore node, each tuned for a different shape of work. Operators should understand the split to size sockets, plan firewalls, and reason about latency.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>   ┌───────────────────────────────────┐
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   │  S3 client traffic   :8080        │  AWS SDKs, applications, range
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   │  HTTP/1.1 keep-alive + HTTP/2 h2c │  reads, multipart uploads
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   └────────────────┬──────────────────┘
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                    │  (TCP, optional TLS at the proxy)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                    ▼
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   ┌───────────────────────────────────────────────────────────┐
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   │                  ShannonStore API node                    │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   └────────────────┬─────────────────────────┬───────────────┘
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                    │                         │
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   Admin REST :8888 │                         │  Internal NIO :9090
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   ──────────────── │  Bearer JWT, Admin UI   │  ─────────────────
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   small messages, │                         │  shard / metadata
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   high RPS at boot │                         │  payloads — biggest
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   then steady     │                         │  fan-out of the cluster
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                    │                         │
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                    ▼                         ▼
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>              Admin tooling             Peer API + Data nodes
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>              (operators,                (NIO framed protocol,
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>              cross-product              pooled connections,
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>              sweepers)                  optional compression)
+</code></pre></div>
+<p>The S3 plane (8080) is served by ShannonStore's own <code>java.nio</code> HTTP server (<code>NioHttpServer</code>), which speaks HTTP/1.1 with persistent connections and HTTP/2 over clear text (h2c) on the same port. The admin plane (8888) is a Netty HTTP/1.1 server. The internal plane (9090) is a custom NIO framed protocol, kept narrow so the hot path between API nodes and data nodes never pays HTTP parsing overhead.</p>
+<h2 id="s3-client-plane-port-8080">S3 client plane (port 8080)</h2>
+<p>The outward face of the cluster. AWS wire format over <strong>HTTP/1.1 with keep-alive</strong> or <strong>HTTP/2 (h2c)</strong>. See <a href="../s3-compatible-api/">S3-Compatible API</a> for the operations and <a href="../http-protocols/">HTTP Protocols &amp; Client Tuning</a> for connection handling, HTTP/2, and client pool settings.</p>
+<p>How it is served:</p>
+<ul>
+<li><strong>One selector thread</strong> accepts connections, reads request headers without blocking, and holds idle keep-alive connections. An idle connection costs a socket and a small header buffer, never a thread.</li>
+<li><strong>A worker pool</strong> (<code>cores × netty.worker.threads.multiplier</code>) runs each request once its headers are complete. Workers also run each HTTP/2 stream.</li>
+<li>After the response, the connection returns to the selector for the client's next request. It is closed instead when the response could not be cleanly delimited or the client asked to close.</li>
+</ul>
+<p>Tuning levers worth knowing:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.s3.port</code></td>
+<td><code>8080</code></td>
+<td>Bind port for client traffic.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.netty.worker.threads.multiplier</code></td>
+<td><code>4</code></td>
+<td>Request worker pool size = <code>multiplier × availableProcessors()</code>. The name is historical: the S3 port does not use Netty.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.keepalive.enabled</code></td>
+<td><code>true</code></td>
+<td>HTTP/1.1 persistent connections.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.keepalive.idle.timeout.ms</code></td>
+<td><code>75000</code></td>
+<td>Idle or slow-header connections are closed after this. Keep it longer than the proxy's and the SDK's idle timeouts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.max.connections</code></td>
+<td><code>0</code> (unlimited)</td>
+<td>Cap on open client connections.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.accept.backlog</code></td>
+<td><code>1024</code></td>
+<td>Listen backlog (the JDK default is 50).</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.enabled</code></td>
+<td><code>true</code></td>
+<td>HTTP/2 h2c on the same port. See <a href="../http-protocols/#configuration">HTTP Protocols</a> for the HTTP/2 limits.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.fetch.timeout.seconds</code></td>
+<td><code>120</code> (shipped; code default 60)</td>
+<td>Per-shard read deadline propagated to the internal plane.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.chunked.stream.size</code></td>
+<td><code>1 MiB</code></td>
+<td>Write-chunk size for streamed GET bodies. Responses carry <code>Content-Length</code>; this is not <code>Transfer-Encoding: chunked</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.circular.buffer.size</code></td>
+<td><code>128 MiB</code> (shipped; code default 64 MiB)</td>
+<td>Per-request ring buffer for the streaming download path.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.small.object.threshold</code></td>
+<td><code>64 MiB</code></td>
+<td>Cutoff between in-memory PUT/GET and streaming. Objects below this short-circuit through a single buffer; above, the streaming path engages.</td>
+</tr>
+</tbody>
+</table>
+<p>TLS termination happens at the upstream proxy. See <a href="../../operations/nginx-proxy/">Nginx Reverse Proxy</a> for the recommended configuration that fronts both 8080 and 8888. nginx forwards to the S3 port over pooled HTTP/1.1 keep-alive connections. To carry HTTP/2 all the way to the API nodes, use a proxy that speaks HTTP/2 to upstreams (HAProxy <code>proto h2</code>, Envoy). See <a href="../http-protocols/#where-http2-helps-and-the-nginx-caveat">HTTP Protocols</a>.</p>
+<h2 id="admin-plane-port-8888">Admin plane (port 8888)</h2>
+<p>JWT-authenticated REST. Used by:</p>
+<ul>
+<li>The Admin UI bundled with the release.</li>
+<li>Cross-product tooling (chango, ontul, kiok, neorunbase) that drives IAM provisioning, access-key minting, and cluster-status checks.</li>
+<li>Backup / restore scripts.</li>
+<li>Maintenance-mode toggles, scrubber controls, disk-repair triggers.</li>
+</ul>
+<p>This plane is <strong>never</strong> intended to face the public internet — bind it to a management VLAN or expose it through an authenticated reverse proxy that further restricts source IP ranges. The default-credential gate (<code>requirePasswordChange = true</code> on the bootstrap admin) is the security back-stop, not the front line.</p>
+<h2 id="internal-nio-plane-port-9090">Internal NIO plane (port 9090)</h2>
+<p>Where the bulk of the cluster's bytes move. Three workloads share this transport:</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Sender</th>
+<th>Receiver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shard read / write</td>
+<td>API node</td>
+<td>data node</td>
+</tr>
+<tr>
+<td>Metadata replication</td>
+<td>API leader</td>
+<td>API follower</td>
+</tr>
+<tr>
+<td>Membership / heartbeat</td>
+<td>every node</td>
+<td>every node</td>
+</tr>
+<tr>
+<td>Maintenance-mode broadcast</td>
+<td>API leader</td>
+<td>API followers</td>
+</tr>
+<tr>
+<td>KMS sync</td>
+<td>API leader</td>
+<td>data nodes</td>
+</tr>
+</tbody>
+</table>
+<p>The framing is fixed-header + variable-payload binary. No HTTP parsing, no JSON: each message is a 4-byte length + opcode + payload. Payloads are protobuf-like compact records (the project's <code>Message</code> class) so the wire size is minimal even before any compression.</p>
+<h3 id="connection-pooling">Connection pooling</h3>
+<p><code>ConnectionPool</code> retains idle NIO connections per peer (<code>host:port</code>) so the hot read/write path doesn't pay TCP-handshake cost per request.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   ConnectionPool
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>     ├── idlePools[&quot;data-1:9090&quot;]  → [client0, client1, …, clientN]
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>     ├── idlePools[&quot;data-2:9090&quot;]  → [client0, …]
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>     └── idlePools[&quot;api-2:9090&quot;]   → [client0, …]
+</code></pre></div>
+<p>Knobs:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.connection.pool.size.per.host</code></td>
+<td><code>64</code></td>
+<td>Cap on idle clients retained per peer.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.acquire.timeout.seconds</code></td>
+<td><code>30</code></td>
+<td>Blocking acquire deadline.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.warmup.enabled</code></td>
+<td><code>true</code></td>
+<td>Pre-open connections at startup so the first request after a restart doesn't pay TCP handshake.</td>
+</tr>
+</tbody>
+</table>
+<p>Direct buffers (off-heap) are used for inbound and outbound payloads — the JVM heap stays out of the IO path entirely on platforms where <code>sun.nio.ch.DirectBuffer</code> is available. Operators can disable direct buffers via the same constructor flag if a constrained environment needs heap-only IO.</p>
+<p>Failed sockets are evicted from the pool via <code>invalidateConnection()</code> so a transient peer crash doesn't poison the pool. The next acquire opens a fresh connection and (eventually) succeeds when the peer recovers.</p>
+<h2 id="compression-on-the-internal-plane">Compression on the internal plane</h2>
+<p>Inter-node payloads compress transparently above a configurable size threshold:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.network.compression.type</code></td>
+<td><code>SNAPPY</code></td>
+<td>Algorithm: only <code>NONE</code> / <code>SNAPPY</code> are actually supported at this layer — see caveat below.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.compression.threshold</code></td>
+<td><code>1024</code></td>
+<td>Bytes — below this the payload ships uncompressed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caveat:</strong> unlike the object-level <code>shannonstore.api.s3.object.compression.type</code> (which does support <code>NONE</code>/<code>SNAPPY</code>/<code>GZIP</code>/<code>ZSTD</code> — see <a href="../data-compression/">Data Compression</a>), <code>NetworkHelper.compress(byte[], String type)</code> on the internal NIO plane ignores its <code>type</code> argument entirely and always compresses with Snappy; <code>decompress()</code> only recognizes the Snappy header byte and throws for anything else. Setting <code>shannonstore.network.compression.type</code> to <code>GZIP</code> or <code>ZSTD</code> has no effect — Snappy is used regardless. The shipped <code>shannonstore.properties</code> template itself documents this: "Supported: NONE, SNAPPY" for this key (as opposed to the four-way list on the object-level key two sections later).</p>
+<p>The 1 KiB default is chosen so that small control messages (heartbeats, membership pings) don't pay the compression latency, while shard payloads (the dominant byte flow) do. The compression header is a single byte at the start of the payload, so a peer running a different setting still decodes correctly (Snappy either way) — change the setting on a rolling restart without coordination.</p>
+<h2 id="thread-pool-isolation">Thread-pool isolation</h2>
+<p>Distinct pools serve the planes so a runaway worker on one path never starves another:</p>
+<table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>Default size</th>
+<th>Workload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 request workers (<code>NioHttpServer</code>)</td>
+<td><code>netty.worker.threads.multiplier × cpus</code> (default <code>4 × cpus</code>)</td>
+<td>One HTTP/1.1 request or HTTP/2 stream each on 8080. Accept, header reads, and idle connections stay on one selector thread.</td>
+</tr>
+<tr>
+<td>Admin Netty event loops</td>
+<td>1 boss + <code>max(2, cpus)</code> workers</td>
+<td>Admin REST/UI on 8888</td>
+</tr>
+<tr>
+<td>Fetch pool</td>
+<td><code>max(16, 4 × cpus)</code></td>
+<td>Per-request shard fan-out reads</td>
+</tr>
+<tr>
+<td>Chunk pool</td>
+<td><code>max(16, 4 × cpus)</code></td>
+<td>EC encode / decode, KMS unwrap, compression</td>
+</tr>
+</tbody>
+</table>
+<p>The fetch and chunk pools are independently sized via <code>shannonstore.api.fetch.thread.pool.size</code> and <code>shannonstore.api.chunk.thread.pool.size</code>. The split exists because shard reads are network-bound (waiting for sockets) while chunk work is CPU-bound (RS decoding, AES-GCM, snappy/zstd). Doubling one without the other has no global effect.</p>
+<h2 id="firewall-and-routing">Firewall and routing</h2>
+<p>For a cluster split across racks or AZs:</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Port</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client → API node</td>
+<td>8080</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Operator → API node</td>
+<td>8888</td>
+<td>yes (management VLAN)</td>
+</tr>
+<tr>
+<td>API node → API node</td>
+<td>9090</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>API node → data node</td>
+<td>9090</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Data node → API node</td>
+<td>9090 (callback)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Data node → data node</td>
+<td>—</td>
+<td>not used</td>
+</tr>
+</tbody>
+</table>
+<p>Data nodes do not talk directly to each other. Every cluster-wide message either passes through the API tier or is broadcast from the leader, so the data-tier subnet only needs ingress from the API tier.</p>
+<h2 id="tls">TLS</h2>
+<p>The internal plane runs plaintext by design — both ends are inside the cluster's private network and the messages are already protected by the cluster's at-rest encryption pipeline (shards leave the API node already ciphertext). Messages that carry credentials are KMS-encrypted before they go on the wire: the IAM / bucket-config snapshot, a follower's bucket-config change forwarded to the leader (it can hold replication and site-replication secret keys and webhook credentials), the backup and restore requests the leader sends to every data node (they hold the backup bucket's secret key), and admin-socket requests forwarded to the leader. Adding TLS to the internal plane would double-encrypt payloads that are already secure. Wrap the cluster's network at the perimeter (VPC, WireGuard, etc.) rather than wrapping individual peer links.</p>
+<p>Admin requests that only the leader may serve (IAM, storage classes, backup settings) and that land on a follower are relayed to the leader's admin port as they came in, so they are as protected as the operator's own connection: run the admin plane over TLS.</p>
+<p>The S3 and Admin planes are HTTP and <em>should</em> run over TLS in production. Terminate at the upstream nginx; see <a href="../../operations/nginx-proxy/">Nginx Reverse Proxy</a>.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<p>Each plane logs distinct slow-path lines so operators can pinpoint contention:</p>
+<table>
+<thead>
+<tr>
+<th>Log signature</th>
+<th>Plane</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Timeout (Ns) waiting for connection permit to &lt;host:port&gt;</code></td>
+<td>internal NIO</td>
+<td><code>connection.pool.size.per.host</code> too small for the current fan-out, or the peer is unreachable</td>
+</tr>
+<tr>
+<td><code>S3 port 8080: N connections open (max M); refusing new connections</code></td>
+<td>S3 (8080)</td>
+<td><code>network.http.max.connections</code> reached. Raise it, or find the client that is not reusing connections.</td>
+</tr>
+<tr>
+<td><code>Headers too large, closing connection</code></td>
+<td>S3 (8080)</td>
+<td>request headers exceed <code>network.http.header.buffer.size</code> (64 KiB)</td>
+</tr>
+<tr>
+<td><code>Streamed X bytes but announced Content-Length Y; closing the connection</code></td>
+<td>S3 (8080)</td>
+<td>a streamed GET body ended early (a backend read failed mid-stream). The client sees a short read and retries.</td>
+</tr>
+<tr>
+<td><code>NioHttpServer started on port … (keep-alive on, idle timeout …, HTTP/2 h2c on …)</code> (startup)</td>
+<td>S3 (8080)</td>
+<td>confirms the effective connection settings</td>
+</tr>
+</tbody>
+</table>
+<p>Connections that sit idle past <code>network.http.keepalive.idle.timeout.ms</code> are closed silently. That is normal and is not an error.</p>
+<p>Prometheus (<code>/metrics</code> on the admin port when enabled) exposes S3 request latency per operation as the Micrometer timer <code>s3_api_requests_seconds{method="…"}</code> (<code>_count</code>, <code>_sum</code>, <code>_max</code>), plus the JVM, GC, thread, and CPU binders.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../configuration/">Configuration Management</a> — the resolution chain that produces every knob mentioned here.</li>
+<li><a href="../performance/">Performance Optimization</a> — how the pools and buffers interact under load.</li>
+<li><a href="../../operations/nginx-proxy/">Nginx Reverse Proxy</a> — the recommended TLS termination + routing setup.</li>
+<li><a href="../s3-compatible-api/">S3-Compatible API</a> — what the 8080 surface speaks.</li>
+<li><a href="../http-protocols/">HTTP Protocols &amp; Client Tuning</a> — keep-alive, HTTP/2 (h2c), client pool settings.</li>
+<li><a href="../auth-authz/">Authentication &amp; Authorization</a> — what the 8888 surface requires.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

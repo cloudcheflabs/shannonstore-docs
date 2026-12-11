@@ -1,0 +1,2345 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/shannonstore-docs/1.1.0/features/performance/">
+      
+      
+        <link rel="prev" href="../multi-disk-storage/">
+      
+      
+        <link rel="next" href="../maintenance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/shannonstore-logo-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Performance Optimization - ShannonStore</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#performance-optimization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ShannonStore" class="md-header__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ShannonStore
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Performance Optimization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../s3-compatible-api/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ShannonStore" class="md-nav__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    ShannonStore
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ShannonStore Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s3-compatible-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Compatible API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage-classes-tiering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage Classes & Tiering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-counters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Counters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../event-notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Event Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erasure Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../placement-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & Key Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth-authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication & Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../worm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Lock (WORM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disk-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disk Repair Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-disk-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Disk Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Optimization
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#part-buffering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part buffering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quorum-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quorum writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streaming-prefetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Streaming prefetch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-pooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection pooling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thread-pool-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thread-pool isolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#object-size-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object-size paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workload-tuning-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workload tuning recipes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-reuse-and-http2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection reuse and HTTP/2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multi-range-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-range GETs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#large-object-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large-object path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Large-object path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-streaming-format-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block streaming (format 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-deliberately-not-optimised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's deliberately not optimised
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network & Internal Communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocols & Client Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/ssc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-Line Client (ssc)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="performance-optimization">Performance Optimization</h1>
+<p>Five techniques together carry ShannonStore from the textbook "encode → fan out → reply" S3 pipeline to a production storage engine that holds throughput at line rate under concurrent load. Each technique addresses a specific waiting point — buffering for client backpressure, quorum for tail latency, prefetching for read pipelining, pooling for connection overhead, and thread isolation for fairness — and each is independently tunable.</p>
+<h2 id="part-buffering">Part buffering</h2>
+<p>Multipart uploads expose a fundamental tension: the client treats parts as independent (any order, any concurrency), the storage layer wants them grouped (so a single EC pass spans the whole object). Without buffering, every part triggers its own EC encode at write time and another at <code>CompleteMultipartUpload</code> — twice the CPU.</p>
+<p>ShannonStore solves this with a <strong>write-back part buffer</strong> on each API node:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>   UploadPart bytes (always)  /  single-PUT bodies up to part.buffer.max.bytes (256 KiB)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        │  encrypted with a per-part DEK (envelope encryption)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        ▼
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   ┌────────────────────────────────────────────────┐
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   │  Local RocksDB part buffer                      │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   │   - WAL on: the client is answered once here    │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   │   - large values in blob files (BlobDB)         │
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   │   - small header record per part (no payload)   │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   └────────┬───────────────────────────────────────┘
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            │ flusher, every flush.interval.ms,
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            │ distinct objects in parallel (flush.parallelism)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            ▼
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   ┌────────────────────────────────────────────────┐
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   │  EC encode → shards to data nodes → metadata    │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>   │  marked committed (only the header is rewritten)│
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   └────────────────────────────────────────────────┘
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>   Larger single PUTs skip the buffer: EC-encoded and written to the data nodes
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   before the client is answered.
+</code></pre></div>
+<p><strong>Only small single PUTs are buffered; multipart parts always are.</strong> The buffer is what carries an in-flight multipart upload across an API-node restart, so every part goes through it. For single PUTs, the buffer answers small writes quickly, but every buffered byte is written again locally (WAL, blob/SST file) and flushed later, so for large payloads it costs more than writing the shards directly, and under sustained uploads the flush backlog grew without bound. Measured on the docker compose test cluster: buffering wins at 4 KiB (about 1,350 vs 990 PUT/s); from 1 MiB, writing directly is faster (349 vs 225 MiB/s at 1 MiB, 304 vs 100–380 MiB/s acknowledged plus a long drain at 16 MiB). Direct writes are also on the data nodes before the client gets its 200.</p>
+<p><strong>The flusher and crash recovery read headers, not payloads.</strong> Each part has a small header record next to its payload. The flusher's scan, crash recovery at startup, AbortMultipartUpload and ListMultipartUploads read only headers; a payload is loaded just before it is flushed. Earlier builds loaded every buffered part with its payload on every flush tick and at startup, so a backlog larger than the heap made an API node fail to start with <code>OutOfMemoryError</code>. Records written by those builds get headers when the store opens.</p>
+<p>Knobs:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.part.buffer.enabled</code></td>
+<td><code>true</code></td>
+<td>Master switch.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.max.bytes</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Largest single-PUT object (stored bytes) that is buffered; larger ones are written straight to the data nodes. Multipart parts are always buffered. <code>0</code> = no single PUT is buffered.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.flush.interval.ms</code></td>
+<td><code>5000</code></td>
+<td>Flusher cadence.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.flush.parallelism</code></td>
+<td><code>4</code></td>
+<td>Objects flushed concurrently (parts of one object stay sequential).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.path</code></td>
+<td><code>./data/s3-metadata/part-buffer</code></td>
+<td>Store location.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.write.buffer.bytes</code> / <code>.write.buffer.number</code></td>
+<td><code>67108864</code> / <code>4</code></td>
+<td>Memtable size and count (native memory: at most their product).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.compression</code></td>
+<td><code>NONE</code></td>
+<td>The buffered data is ciphertext, which does not compress.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.blob.files.enabled</code> / <code>.min.blob.bytes</code> / <code>.blob.file.bytes</code></td>
+<td><code>true</code> / <code>65536</code> / <code>268435456</code></td>
+<td>Large values in blob files, so flushes and compactions move references instead of rewriting payloads.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.peer.fetch.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Timeout when a read or CompleteMultipart needs a part buffered on a peer.</td>
+</tr>
+</tbody>
+</table>
+<p>The buffer is <strong>cluster-aware</strong>: a part uploaded to API node A and a completion call landing on API node B fetches the buffered bytes from A over the internal NIO plane, so SDKs can multipart-upload across a load balancer without sticky sessions.</p>
+<p>Parts are also <strong>pre-assigned to EC shard slots</strong> at buffer time. The slot assignment uses the same HRW that final-write placement would, so at completion the per-part shards are already in their final layout — no re-encoding, just promotion from "buffered" to "committed".</p>
+<p><strong>Overwriting a key while it is still buffered: the last PUT wins.</strong> A single PUT goes through the same buffer, and in a bucket without versioning every PUT of a key has the version <code>null</code>. When a key is written again before the flusher has drained the first write, the flusher sees that the object's metadata now belongs to the later PUT and drops the earlier bytes instead of writing them into the later PUT's shard slots. (Before 1.0.0's fix, two PUTs of one key within the flush interval could leave the object unreadable, every shard failing its checksum.) <code>tests/test-overwrite-race-e2e.sh</code> writes keys twice back to back and checks each reads back as its second body on every API node.</p>
+<p><strong>A GET that cannot be served fails at once.</strong> When fewer shards than the erasure code needs are readable — data nodes unreachable, or shards failing their CRC32C check — the read answers <code>500 InternalError</code> as soon as every fetch has returned, instead of waiting out <code>shannonstore.api.s3.fetch.timeout.seconds</code>.</p>
+<h2 id="quorum-writes">Quorum writes</h2>
+<p>A PUT replies as soon as <strong>k of k+m shards acknowledge</strong>. The remaining parity shards continue writing in the background. The math: with k=4 m=2 the client sees acknowledgement at 4-of-6, durability is already achieved (the 4 data shards reconstruct the object even if every parity write fails), and the perceived write latency drops from <code>max(all 6 sites)</code> to <code>4th-fastest of 6 sites</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   PUT object
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>       │  fan out 6 shard writes in parallel
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>       ├──► node-1  ─┐
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>       ├──► node-2  ─┤  4 of 6 acknowledged → reply 200 OK to client
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>       ├──► node-3  ─┤  (background continues for parities 5 and 6)
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>       ├──► node-4  ─┘
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>       ├──► node-5  (parity — still in flight)
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>       └──► node-6  (parity — still in flight)
+</code></pre></div>
+<p>Two corner cases the implementation handles:</p>
+<ol>
+<li><strong>Background parity failure</strong>: if a background parity write fails (target disk full, peer dies), the shard is enqueued for the <a href="../disk-repair/">Disk Repair Service</a> on a different healthy disk. The client never sees the failure — they got their 200 OK already.</li>
+<li><strong>Insufficient acks</strong>: if fewer than k shards acknowledge within the per-shard timeout, the PUT fails with <code>503 SlowDown</code> and the partial layout is reaped. No half-written object is visible.</li>
+</ol>
+<p>Quorum writes are always on; there's no opt-out. Operators tuning for strict durability semantics (k+m of k+m acks before reply) would gain nothing — k of k+m already saturates the durability guarantee given the EC parameters; the extra waits are pure latency.</p>
+<h2 id="streaming-prefetch">Streaming prefetch</h2>
+<p>Large GET responses use a producer/consumer split: a prefetch worker fans out shard reads in parallel and feeds a circular buffer; the response-writing thread consumes from the buffer as the client reads. The client's read rate becomes the only backpressure signal — fast clients see line-rate, slow clients see naturally throttled fetch.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.prefetch.queue.size</code></td>
+<td><code>8</code></td>
+<td>Number of in-flight shard reads queued ahead of the client.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.prefetch.initial.count</code></td>
+<td><code>8</code></td>
+<td>Shards fetched eagerly at GET start.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.circular.buffer.size</code></td>
+<td><code>64 MiB</code></td>
+<td>Per-request ring buffer.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.small.object.threshold</code></td>
+<td><code>64 MiB</code></td>
+<td>Below this, GET takes a simpler in-memory path.</td>
+</tr>
+</tbody>
+</table>
+<p>The prefetch path is what makes Range requests work well for Iceberg/Parquet: a column-chunk read of a few MiB lands in one shard, the prefetcher has already pulled it before the consumer asks, and the read returns from memory. A naive sequential GET would have re-fetched every range from disk.</p>
+<h2 id="connection-pooling">Connection pooling</h2>
+<p>Inter-node communication on port 9090 is a high-fan-out workload — a single client GET against a k=4 m=2 object triggers up to 6 peer reads, and a cluster serving thousands of QPS produces tens of thousands of concurrent peer connections. Without pooling, each request would TCP-handshake against each peer; the handshake cost would dominate the request budget.</p>
+<p><code>ConnectionPool</code> retains idle NIO clients per <code>(host, port)</code> and reuses them. Cap is per-peer, not global:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.connection.pool.size.per.host</code></td>
+<td><code>64</code></td>
+<td>Idle clients retained per peer.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.acquire.timeout.seconds</code></td>
+<td><code>30</code></td>
+<td>Blocking acquire deadline.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.warmup.enabled</code></td>
+<td><code>true</code></td>
+<td>Pre-open at startup.</td>
+</tr>
+</tbody>
+</table>
+<p>Failed sockets are evicted immediately so a transient peer crash doesn't poison the pool. See <a href="../network/">Network &amp; Internal Communication</a> for the full pool semantics.</p>
+<h2 id="thread-pool-isolation">Thread-pool isolation</h2>
+<p>Three independent pools serve three different waiting patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Pool</th>
+<th>Sized via</th>
+<th>Workload pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 request workers</td>
+<td><code>netty.worker.threads.multiplier × cpus</code></td>
+<td>One HTTP/1.1 request or HTTP/2 stream each on 8080 (<code>NioHttpServer</code>, not Netty). Idle keep-alive connections hold no worker.</td>
+</tr>
+<tr>
+<td>Fetch pool</td>
+<td><code>fetch.thread.pool.size</code> (default <code>max(16, 4 × cpus)</code>)</td>
+<td>Per-shard NIO reads on the internal plane</td>
+</tr>
+<tr>
+<td>Chunk pool</td>
+<td><code>chunk.thread.pool.size</code> (default <code>max(16, 4 × cpus)</code>)</td>
+<td>EC encode/decode, KMS unwrap, compression</td>
+</tr>
+</tbody>
+</table>
+<p>The split exists because doubling the wrong pool wastes the resource. Fetch threads spend nearly all their time blocked on sockets; doubling them gives more concurrency at near-zero CPU cost. Chunk threads spend nearly all their time on CPU; doubling them past <code>availableProcessors()</code> produces no gain. An operator confused about which pool to scale can read the metrics:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Saturation hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetch-pool acquire timeouts appearing in the API-node logs</td>
+<td>fetch pool too small (or pool size per host too small)</td>
+</tr>
+<tr>
+<td><code>system.cpu.usage</code> pegged at 100%</td>
+<td>chunk pool can't process incoming work; PUT/GET latency is CPU-bound</td>
+</tr>
+<tr>
+<td>Many <code>NioHttpWorker-8080</code> threads <code>RUNNABLE</code> in a thread dump and request latency rising with concurrency</td>
+<td>request workers saturated: raise <code>netty.worker.threads.multiplier</code></td>
+</tr>
+<tr>
+<td>Growing <code>TIME_WAIT</code> sockets on clients / proxy, or established connections on 8080 churning under steady load</td>
+<td>connections are not being reused: check client pool sizes and idle timeouts, and the proxy's upstream keep-alive (<a href="../http-protocols/#client-tuning">HTTP Protocols &amp; Client Tuning</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="object-size-paths">Object-size paths</h2>
+<p>The single piece of advice every operator should internalize:</p>
+<table>
+<thead>
+<tr>
+<th>Object size</th>
+<th>GET path</th>
+<th>PUT path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ <code>s3.small.object.threshold</code> (default 64 MiB)</td>
+<td>buffered in memory, decoded once, written to socket in one shot</td>
+<td>buffered in memory, EC-encoded, written</td>
+</tr>
+<tr>
+<td>&gt; threshold</td>
+<td>streaming with prefetch, decoded part-by-part, written to socket as decoded</td>
+<td>streaming with quorum write</td>
+</tr>
+</tbody>
+</table>
+<p>The threshold is configurable, but the trade-off rarely changes: small objects benefit from the simpler in-memory path (no prefetch overhead, no ring-buffer copies), large objects benefit from streaming (constant memory footprint, prefetch concurrency). 64 MiB is a sensible cutoff — it's smaller than Parquet typical row groups (so a single Iceberg footer read takes the small path) and larger than checkpoint files (so a Spark checkpoint takes the small path).</p>
+<h2 id="workload-tuning-recipes">Workload tuning recipes</h2>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Suggested overrides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iceberg / Parquet analytics (read-heavy, range-heavy)</td>
+<td><code>prefetch.queue.size = 16</code>, <code>connection.pool.size.per.host = 128</code>, leave object compression <code>NONE</code></td>
+</tr>
+<tr>
+<td>Spark / Flink checkpoints (small frequent writes)</td>
+<td><code>s3.small.object.threshold = 128 MiB</code>, raise <code>part.buffer.memory.max.bytes</code>, ZSTD object compression</td>
+</tr>
+<tr>
+<td>Backup / archive (large sequential writes)</td>
+<td>leave defaults; raise <code>disk.repair.rate.limit</code> so background repairs from any disk failure during ingest don't lag</td>
+</tr>
+<tr>
+<td>Time-series ingest (high QPS, small parts)</td>
+<td><code>netty.worker.threads.multiplier = 8</code>, <code>fetch.thread.pool.size = 4 × cpus</code>, ZSTD object compression</td>
+</tr>
+<tr>
+<td>Mixed media (image / video heavy, low write rate)</td>
+<td>object compression <code>NONE</code>, raise <code>chunk.thread.pool.size</code> only if profile shows EC saturation</td>
+</tr>
+</tbody>
+</table>
+<p>These are starting points — read the metrics, then tune. The defaults are already a reasonable middle ground.</p>
+<h2 id="connection-reuse-and-http2">Connection reuse and HTTP/2</h2>
+<p>Many-small-request workloads (lakehouse metadata, Parquet footers, and column chunks) are
+dominated by per-request connection cost unless connections are reused. The S3 port keeps
+HTTP/1.1 connections alive and serves HTTP/2 (h2c) on the same port. On a 32-thread small-GET
+benchmark, reusing connections instead of reconnecting per request raised throughput by 62% and cut
+p99 latency from 46 ms to 11 ms (loopback, no TLS; the gap is larger across a network or a TLS
+proxy). Make sure the client actually pools:</p>
+<ul>
+<li>nginx: <code>upstream { keepalive 256; keepalive_requests 10000; keepalive_timeout 60s; }</code> with <code>proxy_http_version 1.1</code> and <code>proxy_set_header Connection ""</code>. See <a href="../../operations/nginx-proxy/">Nginx Reverse Proxy</a>.</li>
+<li>s3a / AWS SDK / boto3 pool sizes and idle timeouts: see <a href="../http-protocols/#client-tuning">HTTP Protocols &amp; Client Tuning</a>.</li>
+<li>To multiplex end to end over HTTP/2, put HAProxy (<code>proto h2</code>) or Envoy in front instead of nginx.</li>
+</ul>
+<h2 id="multi-range-gets">Multi-range GETs</h2>
+<p><code>Range: bytes=0-99,200-299</code> is answered with <code>206 multipart/byteranges</code>. Overlapping or adjacent
+ranges are merged first. The body is <strong>streamed slice by slice</strong>, with its total length computed up
+front, so heap use does not grow with the size of the ranges. A request with more than
+<code>shannonstore.api.s3.max.ranges.per.request</code> (64) ranges gets the whole object. Readers that
+coalesce nearby column chunks into one request benefit, and so do readers that issue separate
+range GETs on a reused connection.</p>
+<h2 id="large-object-path">Large-object path</h2>
+<p>Profiling large GETs and PUTs against MinIO on the same cluster shape (2026-11, see
+<a href="../http-protocols/#measured-effect">HTTP Protocols</a>) found the costs below. Each fix is on by
+default, and each is a setting in <code>shannonstore.properties</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>Fix</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every GET requested all k+m shards and used the first k to arrive. That meant a third more disk and network I/O, and a Reed-Solomon reconstruction whenever a parity shard won the race.</td>
+<td>Healthy reads fetch only the k data shards: no decoding, no parity I/O. Parity is requested when a data shard fails, is missing, or is slower than the hedge delay.</td>
+<td><code>shannonstore.api.s3.ec.parity.hedge.ms</code> (<code>2000</code>)</td>
+</tr>
+<tr>
+<td>AES-GCM (object encryption at rest) through the JDK provider: about 95 MiB/s per core on aarch64. Encrypting or decrypting a 16 MiB object took about 170 ms of CPU.</td>
+<td>The native Amazon Corretto Crypto Provider (AWS-LC), about 5.5 GB/s. It implements the same standard algorithm, so data written with either provider is readable with the other. It falls back to the JDK when the native library cannot load.</td>
+<td><code>shannonstore.crypto.native.provider.enabled</code> (<code>true</code>)</td>
+</tr>
+<tr>
+<td>Internal shard transfers allocated a direct buffer per message, opened two selectors per RPC, and busy-spun on a full socket while copying the whole remaining shard on every attempt.</td>
+<td>One selector per connection, bounded read/write slices, waiting for the socket instead of spinning, and no extra copy of the payload.</td>
+<td><code>shannonstore.network.nio.io.slice.bytes</code> (<code>262144</code>)</td>
+</tr>
+<tr>
+<td>Shards (AES ciphertext) were Snappy-compressed for the network, which costs CPU and copies for no gain.</td>
+<td>A sample is compressed first, and the payload is sent as-is when it does not shrink.</td>
+<td><code>shannonstore.network.compression.sample.bytes</code>, <code>.min.saving.percent</code></td>
+</tr>
+<tr>
+<td>EC encode called a GF(2⁸) multiply per byte per shard.</td>
+<td>A table-driven encoder with sequential access per shard. Its output is byte-identical (verified against the original).</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Request bodies were read 8 KiB at a time into a side buffer, and aws-chunked headers one byte per socket read.</td>
+<td>Bodies are read straight into the destination array, and the aws-chunked decoder is buffered.</td>
+<td><code>shannonstore.network.http.body.read.buffer.size</code> (<code>262144</code>)</td>
+</tr>
+<tr>
+<td>Data nodes read shard files through a temporary 4 MiB native buffer that was allocated and zero-filled on every read.</td>
+<td>Shard files are read in bounded slices.</td>
+<td>(same slice setting)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="block-streaming-format-2">Block streaming (format 2)</h3>
+<p>Encrypted large objects were still slow under concurrency, because a PUT or GET held the whole
+part in memory and processed it in sequence: buffer it, encrypt it, erasure-code it, send the shards,
+and the reverse on read. Sixteen concurrent 16 MiB GETs kept several hundred MiB of short-lived
+arrays alive, and the first byte reached the client only after the last shard had been decoded.</p>
+<p>Since 2026-11-07, a single PUT larger than <code>shannonstore.api.part.buffer.max.bytes</code> is stored in
+<strong>format 2</strong> (as MinIO does):</p>
+<ul>
+<li>The body is processed in 1 MiB blocks as it arrives. Each block is encrypted with AES-GCM on its
+  own, erasure-coded, and its pieces are appended to the k+m shard files on the data nodes while the
+  next block is read from the client.</li>
+<li>A GET reads the pieces of a few blocks ahead (<code>stream.read.ahead.blocks</code>), decodes each block, and
+  starts sending after the first block. A range GET reads only the blocks it covers.</li>
+<li>A data node sends the requested shard range straight from the page cache to the socket (sendfile).
+  The API node receives a block's data pieces back to back into a reused buffer, decrypts into a
+  second one, and writes that buffer to the client. No per-block arrays are allocated and nothing is
+  reassembled, which matters most on small hosts where large GETs are CPU-bound.</li>
+<li>Memory per request is bounded by the block size × the read-ahead and in-flight windows, not by the
+  object size. <code>stream.max.concurrent</code> caps the streams an API node serves at once. A request over
+  the cap gets <code>503 SlowDown</code>, which S3 SDKs retry with backoff.</li>
+</ul>
+<p>Multipart parts, objects up to 256 KiB, compressed objects and SSE-C objects keep the earlier layout
+(format 1). Objects written by older builds stay readable, and the two formats coexist in one bucket.
+The shard layout is described in <a href="../ec/#block-streaming-format-2">Erasure Coding</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.s3.stream.format.enabled</code></td>
+<td><code>true</code></td>
+<td>Store large single PUTs in format 2. <code>false</code> writes format 1; both are always readable.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.block.bytes</code></td>
+<td><code>1048576</code></td>
+<td>Plaintext block size. Larger blocks mean fewer RPCs and more memory per stream.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.max.concurrent</code></td>
+<td><code>64</code></td>
+<td>Format-2 PUTs and GETs one API node runs at once; more get <code>503 SlowDown</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.read.ahead.blocks</code></td>
+<td><code>4</code></td>
+<td>Blocks a GET fetches ahead of the one being sent.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.shard.inflight</code></td>
+<td><code>2</code></td>
+<td>Pieces a PUT may have in flight to one shard.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.block.buffers</code></td>
+<td><code>128</code></td>
+<td>Reused block buffers for GETs (heap, about one block + 4 KiB each). When all are in use a block allocates its own. <code>0</code> disables reuse.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.range.zero.copy.enabled</code></td>
+<td><code>true</code></td>
+<td>Data nodes send shard ranges with sendfile instead of reading them into the JVM.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Set a heap limit</p>
+<p>Give API and data nodes an explicit <code>-Xmx</code> (in <code>conf/jvm.conf</code> or on the command line) and a
+container memory limit. Without <code>-Xmx</code>, every JVM may grow its heap to 25% of the machine. Five
+of them on one host can exceed its memory, and the kernel's OOM killer then stops one under
+load. The docker compose test cluster uses <code>-Xmx1536m</code> for API nodes and <code>-Xmx1g</code> for data
+nodes.</p>
+</div>
+<h2 id="whats-deliberately-not-optimised">What's deliberately not optimised</h2>
+<p>One path takes simple-and-correct over fast-but-complex:</p>
+<ul>
+<li><strong>Coalesced metadata writes</strong>. Each IAM mutation immediately fans out a snapshot rather than batching multiple mutations into one push. Batching would lower CPU but increases the leader→follower convergence window; the convergence guarantee is more valuable than the savings.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../ec/">Erasure Coding</a> — the encoding step the chunk pool drives.</li>
+<li><a href="../network/">Network &amp; Internal Communication</a> — the connection pool and threading model in more depth.</li>
+<li><a href="../http-protocols/">HTTP Protocols &amp; Client Tuning</a> — keep-alive, HTTP/2, and client connection pools.</li>
+<li><a href="../kms/">Encryption &amp; Key Management</a> — the KMS unwrap that runs on the chunk pool.</li>
+<li><a href="../disk-repair/">Disk Repair Service</a> — the recipient of background-write failures from quorum writes.</li>
+<li><a href="../configuration/">Configuration Management</a> — the full set of knobs mentioned here.</li>
+<li><a href="../monitoring/">Monitoring &amp; Metrics</a> — the gauges that tell an operator which knob to tune.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

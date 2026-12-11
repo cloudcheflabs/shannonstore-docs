@@ -1,0 +1,3581 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/shannonstore-docs/1.1.0/features/configuration/">
+      
+      
+        <link rel="prev" href="../backup/">
+      
+      
+        <link rel="next" href="../network/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/shannonstore-logo-without-name.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Configuration Management - ShannonStore</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration-management" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ShannonStore" class="md-header__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ShannonStore
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration Management
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../s3-compatible-api/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ShannonStore" class="md-nav__button md-logo" aria-label="ShannonStore" data-md-component="logo">
+      
+  <img src="../../images/logo/shannonstore-logo-without-name.png" alt="logo">
+
+    </a>
+    ShannonStore
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ShannonStore Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s3-compatible-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Compatible API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage-classes-tiering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage Classes & Tiering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bucket-counters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bucket Counters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-replication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../event-notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Event Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Erasure Coding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../placement-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology-Aware Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & Key Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-compression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth-authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication & Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC/SAML/LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../worm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object Lock (WORM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disk-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disk Repair Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-disk-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Disk Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resolution-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution chain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resolution chain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-variable-naming-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment-variable naming convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variable-substitution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variable substitution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-common-cluster-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Common Cluster Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-api-node-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. API Node Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. API Node Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-buffer-write-back-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part Buffer (write-back cache)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-rocksdb-tuning-metadata-index-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced RocksDB tuning (metadata index store)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-data-node-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Data Node Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-logging-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Logging &amp; Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-disk-repair-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Disk Repair Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5b-bitrot-scrubber-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5b. Bitrot Scrubber Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5c-object-lifecycle-ilm-expiry-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5c. Object Lifecycle (ILM) Expiry Scanner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5d-bucket-replication-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5d. Bucket Replication Worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5f-object-event-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5f. Object Event Notifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5g-chunk-rebalance-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5g. Chunk Rebalance Worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-operational-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Operational Tuning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 Backup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="S3 Backup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keys-added-in-110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys added in 1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-bootstrap-restore-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Bootstrap / Restore Loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hot-reload-vs-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hot-reload vs restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network & Internal Communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocols & Client Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/admin-rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/ssc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command-Line Client (ssc)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/nginx-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx Reverse Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="configuration-management">Configuration Management</h1>
+<p>ShannonStore separates <em>what</em> the cluster does from <em>how</em> it's tuned. Every node — API or Data — derives its full runtime configuration from a single, well-defined resolution chain, so the same artifact runs unchanged through CI, staging, and production. One <code>ConfigLoader</code> powers both the API Server and the Data Node; everything below applies to both node types.</p>
+<p>The canonical source of every key — with an inline comment next to each one — is <code>conf/shannonstore.properties</code> in the release tarball. The tables on this page mirror that file section by section.</p>
+<h2 id="resolution-chain">Resolution chain</h2>
+<p>A configuration key is looked up in this strict order, <strong>first hit wins</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>   1.  -D&lt;key&gt;=&lt;value&gt;            ← JVM system property        (highest priority)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   2.  &lt;KEY&gt;=&lt;value&gt;              ← environment variable       (key uppercased, dots → underscores)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   3.  external properties file   ← path from -Dshannonstore.config.file=... (or SHANNONSTORE_CONFIG_FILE)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   4.  classpath shannonstore.properties  ← bundled defaults  (lowest priority)
+</code></pre></div>
+<p>The system property and environment variable are consulted at every lookup, so they override the file-supplied value for that key. The external properties file (if supplied) is merged <em>over</em> the bundled <code>shannonstore.properties</code> at startup, so it overrides only the classpath defaults. No layer can silently undo a higher-priority value.</p>
+<h3 id="environment-variable-naming-convention">Environment-variable naming convention</h3>
+<p>Any key can be supplied as an environment variable: take the property key, replace every dot with an underscore, and uppercase it. For example:</p>
+<table>
+<thead>
+<tr>
+<th>Property key</th>
+<th>Environment variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.s3.port</code></td>
+<td><code>SHANNONSTORE_API_S3_PORT</code></td>
+</tr>
+<tr>
+<td><code>shannonstore.zk.connect</code></td>
+<td><code>SHANNONSTORE_ZK_CONNECT</code></td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.ec.data.shards</code></td>
+<td><code>SHANNONSTORE_API_S3_EC_DATA_SHARDS</code></td>
+</tr>
+</tbody>
+</table>
+<p>A typical production launcher mixes the forms — file for the bulk, a <code>-D</code> or env var for the few per-host overrides:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">exec</span><span class="w"> </span>java<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>-Dshannonstore.config.file<span class="o">=</span>/etc/shannonstore/site.properties<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>-Dshannonstore.api.s3.ec.data.shards<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>-Dshannonstore.api.s3.ec.parity.shards<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>-jar<span class="w"> </span>shannonstore-api.jar
+</code></pre></div>
+<p>The container-scheduler form is equivalent:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">env</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SHANNONSTORE_API_S3_EC_DATA_SHARDS</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;8&quot;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SHANNONSTORE_MASTER_KEY</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">valueFrom</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> secretKeyRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">shannonstore-kms</span><span class="p p-Indicator">,</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">master</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<h2 id="variable-substitution">Variable substitution</h2>
+<p>Values may reference other keys with the <code>${…}</code> form. References are resolved at lookup time using the same precedence (system property → environment variable → properties file). Most path keys default to a value anchored under <code>shannonstore.base.data.dir</code>, so overriding that single key relocates a node's entire on-disk state:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">shannonstore.base.data.dir</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="s">/mnt/shannon</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># the following all resolve under /mnt/shannon automatically:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">shannonstore.data.storage.dirs</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s">${shannonstore.base.data.dir}/s3-data</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="na">shannonstore.data.kms.rocksdb.path</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">${shannonstore.base.data.dir}/shannon-data-kms-rocksdb</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="na">shannonstore.log.path</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="s">${shannonstore.base.data.dir}/logs</span>
+</code></pre></div>
+<p>An unresolved reference is left as the literal <code>${…}</code> text rather than failing.</p>
+<hr />
+<h2 id="1-common-cluster-configuration">1. Common Cluster Configuration</h2>
+<p>Applies to both API and Data nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.advertised.host</code></td>
+<td><code>localhost</code></td>
+<td>Hostname or IP this node publishes (via ZooKeeper) for peers to reach it on the NIO port. If left <code>localhost</code>/empty/unset, the node auto-resolves to its hostname (falling back to IP). Set explicitly in multi-host deployments.</td>
+</tr>
+<tr>
+<td><code>shannonstore.nio.port</code></td>
+<td><code>9090</code></td>
+<td>TCP port for the internal NIO RPC server on both API and Data nodes — all inter-node traffic (chunk transfer, metadata RPC, KMS pull, backup fan-out) uses it. Must be open between all nodes. <strong>Caveat:</strong> the in-code default is <code>9090</code> on the API node but <code>9000</code> on the Data node; the shipped file sets both to <code>9090</code>, so an external override file that omits this key would leave a Data node listening on a different port than the API node expects.</td>
+</tr>
+<tr>
+<td><code>shannonstore.zk.connect</code></td>
+<td><code>localhost:2181</code></td>
+<td>ZooKeeper connection string (<code>host1:port1,host2:port2</code>) for cluster coordination, leader election, and node discovery. Every node must point at the same ensemble.</td>
+</tr>
+<tr>
+<td><code>shannonstore.base.data.dir</code></td>
+<td><code>./data</code></td>
+<td>Base directory for all on-disk state. Interpolated into nearly every other path key, so overriding it relocates the node's entire state. Relative paths resolve against the process working directory.</td>
+</tr>
+<tr>
+<td><code>shannonstore.zk.retry.base.sleep.ms</code></td>
+<td><code>1000</code></td>
+<td>Base sleep (ms) for the Curator <code>ExponentialBackoffRetry</code> policy on the ZooKeeper client.</td>
+</tr>
+<tr>
+<td><code>shannonstore.zk.retry.max.retries</code></td>
+<td><code>3</code></td>
+<td>Maximum retry attempts in the ZooKeeper client's backoff policy before abandoning an operation.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.compression.type</code></td>
+<td><code>SNAPPY</code></td>
+<td>Compression for internal NIO message payloads between nodes. Supported: <code>NONE</code>, <code>SNAPPY</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.compression.threshold</code></td>
+<td><code>1024</code></td>
+<td>Minimum payload size (bytes) below which network compression is skipped. Only consulted when compression type is not <code>NONE</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.compression.sample.bytes</code></td>
+<td><code>65536</code> (64 KiB)</td>
+<td>Before compressing a large payload, this prefix is compressed as a probe. If it does not shrink by <code>compression.min.saving.percent</code>, the payload is sent uncompressed. Object data is AES-encrypted by default, and ciphertext never compresses. <code>0</code> = no probe.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.compression.min.saving.percent</code></td>
+<td><code>10</code></td>
+<td>Smallest saving (percent of the payload) for which a compressed payload is sent instead of the original.</td>
+</tr>
+<tr>
+<td><code>shannonstore.crypto.native.provider.enabled</code></td>
+<td><code>true</code></td>
+<td>Use the native Amazon Corretto Crypto Provider (AWS-LC) for AES-GCM and digests when its jar for this platform is present in <code>lib/native/&lt;os-arch&gt;/</code>. Measured on aarch64: 95 MiB/s (JDK) vs 5.5 GB/s per core. Same standard algorithms, so data written with either provider is readable with the other. Falls back to the JDK providers when the native library cannot load. API and Data nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.socket.send.buffer</code></td>
+<td><code>2097152</code> (2 MiB)</td>
+<td>TCP send buffer (<code>SO_SNDBUF</code>, bytes) on inter-node sockets.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.socket.recv.buffer</code></td>
+<td><code>2097152</code> (2 MiB)</td>
+<td>TCP receive buffer (<code>SO_RCVBUF</code>, bytes) on inter-node sockets.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.type</code></td>
+<td><code>cluster</code></td>
+<td>KMS provider. <code>cluster</code> is the built-in distributed KMS (KEKs envelope-encrypted in a local RocksDB keystore, synced from the leader).</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.master.key.env</code></td>
+<td><code>SHANNONSTORE_MASTER_KEY</code></td>
+<td>Name of the OS environment variable holding the cluster Master Encryption Key. Run through PBKDF2 to derive the root key that wraps every KEK; on API nodes it also seeds the Admin JWT signing secret. Must be identical on all nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.pbkdf2.iterations</code></td>
+<td><code>200000</code></td>
+<td>PBKDF2 iteration count used to stretch the master passphrase into the root key. Must be identical across all nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.default.key.id</code></td>
+<td><code>default</code></td>
+<td>Identifier of the default KEK used to envelope-encrypt object data and metadata blobs when no key is specified.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.sse.s3.key.id</code></td>
+<td><code>default-sse-s3-key</code></td>
+<td>Identifier of the KEK used for objects written via the S3 SSE-S3 path (<code>x-amz-server-side-encryption: AES256</code>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-api-node-configuration">2. API Node Configuration</h2>
+<p>API node only.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.s3.port</code></td>
+<td><code>8080</code></td>
+<td>TCP port for the public S3-compatible HTTP API (PutObject/GetObject/ListObjects, SigV4). The endpoint S3 clients connect to.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.direct.buffer.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether the NIO layer allocates direct (off-heap) ByteBuffers for socket I/O, avoiding a heap-to-native copy at the cost of off-heap memory. Read only on the API node (<code>ApiApplication</code>, <code>StorageService</code>) — the Data node has no equivalent setting despite the <code>shannonstore.network.*</code> prefix.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.port</code></td>
+<td><code>8888</code></td>
+<td>TCP port for the Admin Web Console and admin REST API (JWT-protected).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.rocksdb.dir</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-metadata/iam</code></td>
+<td>RocksDB directory for IAM state (users, access keys, policies). The leader is authoritative; followers pull and replay it.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.socket.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether the API node exposes the local Unix-domain admin recovery socket used by <code>bin/shannonstore-cli.sh</code> (<code>ping</code>, <code>iam:reset-password</code>). Authentication is the socket's mode <code>600</code>; never exposed on the network. See <a href="../admin-password-recovery/">Admin Password Recovery</a>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.socket.path</code></td>
+<td>(empty)</td>
+<td>Filesystem path of the recovery socket. Empty means derive it from the IAM store — <code>&lt;parent of shannonstore.api.iam.rocksdb.dir&gt;/admin.sock</code> — which keeps the socket beside the IAM state this node owns. <code>$SHANNONSTORE_ADMIN_SOCKET</code> overrides both.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.socket.marker.file</code></td>
+<td><code>api.socket</code></td>
+<td>Name of the file under <code>&lt;shannonstore.home&gt;/bin</code> where the API node writes the socket path it actually bound to; <code>bin/shannonstore-cli.sh</code> prefers it over guessing candidate locations. Removed on shutdown.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.socket.forward.timeout.ms</code></td>
+<td><code>15000</code></td>
+<td>How long a <strong>follower</strong> waits for the leader to apply a forwarded <code>iam:reset-password</code> before the CLI exits 1 with "password was NOT changed". The forwarded request carries a deadline of one third of this; a leader that receives it later discards it. See <a href="../admin-password-recovery/#running-it-in-a-cluster-leader-follower">Admin Password Recovery</a>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.ui.static.path</code></td>
+<td><code>admin-ui</code></td>
+<td>Path to the Admin Web Console's static front-end assets. <strong>Caveat:</strong> the in-code default is <code>shannonstore-admin-ui/dist</code>; the bundled file sets <code>admin-ui</code> to match the packaged layout.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.index.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-metadata/rocksdb</code></td>
+<td>Base directory of the object-metadata index RocksDB. When sharding is enabled and <code>metadata.rocksdb.dirs</code> is empty, per-shard sub-stores live here.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.kms.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-metadata/kms-rocksdb</code></td>
+<td>Directory of the API node's KMS keystore RocksDB holding envelope-encrypted KEKs.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.index.rocksdb.value.compression</code></td>
+<td><code>false</code></td>
+<td>Whether RocksDB value compression is enabled on the metadata index store.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.index.rocksdb.value.compression.type</code></td>
+<td><code>SNAPPY</code></td>
+<td>Codec used only when value compression is enabled. Supported: <code>NONE</code>, <code>SNAPPY</code>, <code>GZIP</code>, <code>ZSTD</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.index.cache.ttl.seconds</code></td>
+<td><code>300</code></td>
+<td>TTL (seconds) for entries in the in-memory metadata cache over the index RocksDB.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.index.cache.cleanup.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>Period (seconds) of the background sweep evicting expired metadata-cache entries.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.fetch.thread.pool.size</code></td>
+<td><code>48</code></td>
+<td>Thread pool for fetching data chunks from Data nodes (I/O-bound). In-code default is <code>max(16, cores × 4)</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.chunk.thread.pool.size</code></td>
+<td><code>48</code></td>
+<td>Thread pool for uploading data chunks to Data nodes (symmetric with fetch).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.prefetch.queue.size</code></td>
+<td><code>8</code></td>
+<td>Max object chunks kept in-flight (read-ahead) in the streaming-GET prefetch pipeline.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.prefetch.initial.count</code></td>
+<td><code>8</code></td>
+<td>Chunks fetched eagerly at the start of a streaming read before the steady-state window kicks in.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.thread.pool.task.executor.size</code></td>
+<td><code>48</code></td>
+<td>General-purpose async executor for S3 request handling and background work. In-code default <code>max(16, cores × 4)</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.persistence.thread.pool.size</code></td>
+<td><code>4</code></td>
+<td>Background threads flushing dirty metadata down to the index RocksDB. <strong>Caveat:</strong> in-code default is <code>1</code>; the file sets <code>4</code> for higher write throughput.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.netty.worker.threads.multiplier</code></td>
+<td><code>4</code></td>
+<td>S3-port request worker pool = <code>cores × multiplier</code>. The name is historical: the S3 port is served by <code>NioHttpServer</code> (java.nio), not Netty. Each worker runs one HTTP/1.1 request or one HTTP/2 stream, and idle keep-alive connections hold no worker.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.size.per.host</code></td>
+<td><code>64</code></td>
+<td>Max persistent (keep-alive) connections retained in the API→Data-node pool per remote host.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.acquire.timeout.seconds</code></td>
+<td><code>30</code></td>
+<td>Max time (seconds) a caller blocks waiting to borrow a pooled connection before failing.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.connection.pool.warmup.enabled</code></td>
+<td><code>true</code></td>
+<td>Eagerly open (warm) connections to Data nodes at startup so early requests avoid setup latency.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.small.object.threshold</code></td>
+<td><code>67108864</code> (64 MiB)</td>
+<td>Objects ≤ this content-length take the single-shot in-memory path; larger ones take the streaming/multi-segment path.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.max.ranges.per.request</code></td>
+<td><code>64</code></td>
+<td>Most byte ranges served from one multi-range GET, counted after overlapping or adjacent ranges are merged. More ranges are answered with the whole object (<code>200</code>). Multi-range bodies are streamed.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.select.max.object.bytes</code></td>
+<td><code>134217728</code> (128 MiB)</td>
+<td>Largest object <a href="../s3-compatible-api/#s3-select">SelectObjectContent</a> will scan. A Select reads the whole object into memory to evaluate over it; a larger object is refused with <code>ObjectTooLarge</code> rather than attempted.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.select.max.record.bytes</code></td>
+<td><code>1048576</code> (1 MiB)</td>
+<td>Longest single record (one CSV line, one JSON value) a Select will accept. Keeps a file with no line breaks &mdash; a truncated upload, a generated one-line file &mdash; from turning one request into an allocation the size of the object.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.select.max.fields</code></td>
+<td><code>4096</code></td>
+<td>Most fields one record may have before it is treated as malformed. Bounds CSV splitting: a line of nothing but delimiters would otherwise produce one list entry per byte.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.replication.ssec.scan.limit</code></td>
+<td><code>1000</code></td>
+<td>How many objects <code>PutBucketReplication</code> looks at before warning that the rule covers <a href="../s3-compatible-api/#sse-c">SSE-C</a> data, which replication cannot move. The warning only needs to distinguish <em>some</em> from <em>none</em>, so the scan stops here rather than walking a bucket of millions for a log line. Raise it to make that count exact on larger buckets; lower it if <code>PutBucketReplication</code> feels slow.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.maintenance.retry.after.seconds</code></td>
+<td><code>30</code></td>
+<td><code>Retry-After</code> sent with the <code>503</code> a request gets while the cluster is in <a href="../maintenance/">maintenance mode</a>. Set it to roughly how long a window usually lasts: too low and clients hammer a cluster that is deliberately closed, too high and they stay away well after it reopens.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.multipart.segment.size</code></td>
+<td><code>16777216</code> (16 MiB)</td>
+<td>Segment size for the multi-segment upload path on large objects. Smaller values reduce range amplification on later Range GETs.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.circular.buffer.size</code></td>
+<td><code>134217728</code> (128 MiB)</td>
+<td>Capacity (bytes) of the <code>CircularBufferInputStream</code> used to stream very large objects out to the client. <strong>Caveat:</strong> in-code default is 64 MiB; the file sets 128 MiB.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.chunked.stream.size</code></td>
+<td><code>1048576</code> (1 MiB)</td>
+<td>Heap buffer size per read/copy step of chunked HTTP transfer on S3 GET/PUT.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.fetch.timeout.seconds</code></td>
+<td><code>120</code></td>
+<td>Max time (seconds) the API node waits for a Data node to return a chunk. <strong>Caveat:</strong> in-code default is 60; the file sets 120.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.ec.parity.hedge.ms</code></td>
+<td><code>2000</code></td>
+<td>Healthy GETs fetch only the data shards. Parity shards are requested when a data shard fails or is missing, or when the data shards have not all arrived after this many ms (hedging against a slow node). <code>0</code> = never hedge on time.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.network.http.max.content.length</code></td>
+<td><code>268435456</code> (256 MiB)</td>
+<td>Maximum permitted HTTP request body length (bytes); effectively caps a single non-streaming PutObject body and an Admin UI upload.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.bucket.stats.cache.ms</code></td>
+<td><code>5000</code></td>
+<td>How long (ms) an API node reuses its metadata scan for <a href="../bucket-counters/">bucket object counts and sizes</a>. One scan serves every bucket; a write on the node clears it.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.node.ids.cache.ms</code></td>
+<td><code>1000</code></td>
+<td>How long (ms) an API node reuses the API node list it read from ZooKeeper for HRW metadata ownership. Every metadata lookup needs the list; without the cache each one was a ZooKeeper round trip. A node joining or leaving is seen within this time.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.object.encryption.type</code></td>
+<td><code>AES</code></td>
+<td>Encryption of object data at rest. <code>AES</code> = envelope-encrypt chunks with a KEK; <code>NONE</code> = plaintext.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.object.versioning.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable S3 bucket object versioning (keep prior versions instead of overwriting).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.object.compression.type</code></td>
+<td><code>SNAPPY</code></td>
+<td>Codec applied to object data before storage (only for MIME types in the allowlist below). Supported: <code>NONE</code>, <code>SNAPPY</code>, <code>GZIP</code>, <code>ZSTD</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.object.compression.mime.types</code></td>
+<td><code>text/*,application/json,application/xml</code></td>
+<td>Comma-separated MIME allowlist eligible for compression; subtype wildcards allowed (e.g. <code>text/*</code>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.ec.data.shards</code></td>
+<td><code>4</code></td>
+<td>Erasure Coding data-shard count <em>k</em>: each object is split into <em>k</em> data shards.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.ec.parity.shards</code></td>
+<td><code>2</code></td>
+<td>Erasure Coding parity-shard count <em>m</em>: redundant shards per object; tolerates up to <em>m</em> simultaneous failures (4+2 scheme by default).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.ec.weighted.placement</code></td>
+<td><code>false</code></td>
+<td>When true, shard placement across Data nodes weighs candidates by available capacity/load instead of a flat round-robin. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.zk.discovery.path</code></td>
+<td><code>/s3/discovery/api</code></td>
+<td>ZooKeeper znode path where API nodes register ephemeral discovery entries.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.zk.leader.path</code></td>
+<td><code>/s3/masters/leader</code></td>
+<td>ZooKeeper base path for the Curator <code>LeaderSelector</code> in API leader election (only one node holds leadership at a time, by Curator contract); also read by Data nodes to locate the leader.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.zk.coordinator.leader.id.path</code></td>
+<td><code>/s3/coordinator-leader-id</code></td>
+<td>Persistent znode recording the incumbent leader's nodeId; source of truth for sticky-leader election across restarts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.leader.election.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Max time (ms) to wait for a leader to be elected before continuing startup.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.leader.deference.window.ms</code></td>
+<td><code>3000</code></td>
+<td>Sticky-leader deference window (ms): a non-incumbent node waits this long for the prior incumbent to reclaim the latch. 2000–5000 ms is a reasonable range.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.sync.retry.count</code></td>
+<td><code>3</code></td>
+<td>Retry attempts for inter-API-node cluster sync operations.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.sync.retry.delay.ms</code></td>
+<td><code>1000</code></td>
+<td>Delay (ms) between cluster-sync retry attempts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.jwt.access.token.expiration.ms</code></td>
+<td><code>900000</code> (15 min)</td>
+<td>Lifetime of an issued Admin API JWT access token.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.jwt.refresh.token.expiration.ms</code></td>
+<td><code>86400000</code> (24 h)</td>
+<td>Lifetime of an Admin refresh token (mints new access tokens without re-login).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.jwt.cleanup.interval.ms</code></td>
+<td><code>10800000</code> (3 h)</td>
+<td>Period of the background sweep purging expired/revoked refresh tokens.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-buffer-write-back-cache">Part Buffer (write-back cache)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.part.buffer.enabled</code></td>
+<td><code>true</code></td>
+<td>When true, multipart-upload parts are first written to a fast local RocksDB-backed buffer and asynchronously flushed to Data nodes, accelerating ingest.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-metadata/part-buffer</code></td>
+<td>RocksDB directory backing the part buffer.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.flush.interval.ms</code></td>
+<td><code>5000</code></td>
+<td>Interval (ms) at which the background flusher drains buffered parts to Data nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.flush.parallelism</code></td>
+<td><code>4</code></td>
+<td>Objects whose buffered parts are flushed concurrently in one round (parts of one object stay sequential).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.max.bytes</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Largest single-PUT object (stored bytes) that goes through the part buffer. Larger ones are written straight to the data nodes and are durable there before the client is answered. Multipart parts always use the buffer, which carries in-flight uploads across restarts. <code>0</code> = no single PUT is buffered.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.sync</code></td>
+<td><code>true</code></td>
+<td>Sync the part buffer's write-ahead log on every write, so an acknowledged buffered PUT or part survives a power loss.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.format.enabled</code></td>
+<td><code>true</code></td>
+<td>Store single PUTs larger than <code>part.buffer.max.bytes</code> in block-streaming format 2 (see <a href="../performance/#block-streaming-format-2">Performance</a>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.block.bytes</code></td>
+<td><code>1048576</code></td>
+<td>Format-2 plaintext block size.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.max.concurrent</code></td>
+<td><code>64</code></td>
+<td>Format-2 PUTs and GETs per API node at once; more get <code>503 SlowDown</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.read.ahead.blocks</code></td>
+<td><code>4</code></td>
+<td>Blocks a format-2 GET reads ahead.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.shard.inflight</code></td>
+<td><code>2</code></td>
+<td>Pieces a format-2 PUT may have in flight to one shard.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.node.suspect.ms</code></td>
+<td><code>10000</code></td>
+<td>After a connection-level failure to a data node, GETs read its shards only after (format 2) or together with (format 1) parity for this long, instead of waiting for the connect timeout. <code>0</code> = off.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.stream.block.buffers</code></td>
+<td><code>128</code></td>
+<td>Reused heap buffers (one block + 4 KiB each) for format-2 GETs; <code>0</code> = allocate per block.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.etag.md5.when.encrypted</code></td>
+<td><code>true</code></td>
+<td>Compute an MD5 ETag for large encrypted single PUTs sent without <code>Content-MD5</code>. When <code>false</code>, they get a random 32-hex ETag, which AWS SDK for Java v1 / v2 &lt; 2.30 clients reject (see <a href="../s3-compatible-api/#etag-semantics">S3 API</a>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.storage.fsync.enabled</code></td>
+<td><code>true</code></td>
+<td>Data nodes fsync each shard file before acknowledging it.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.range.zero.copy.enabled</code></td>
+<td><code>true</code></td>
+<td>Data nodes serve shard range reads with sendfile (<code>FileChannel.transferTo</code>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.write.buffer.bytes</code></td>
+<td><code>67108864</code> (64 MiB)</td>
+<td>Part-buffer memtable size. Must hold several parts; at 16 MiB (the former fixed value) one 16 MiB part filled it and every PUT stalled on a flush.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.write.buffer.number</code></td>
+<td><code>4</code></td>
+<td>Memtables kept before writes stall. Native memory is at most number × bytes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.compression</code></td>
+<td><code>NONE</code></td>
+<td><code>NONE</code> or <code>SNAPPY</code>. Buffered data is ciphertext when object encryption is on (default), and it does not compress.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.blob.files.enabled</code></td>
+<td><code>true</code></td>
+<td>Keep large values in blob files (RocksDB BlobDB). Flushes and compactions then move references instead of rewriting MiB-sized parts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.min.blob.bytes</code></td>
+<td><code>65536</code></td>
+<td>Values at least this large go to blob files.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.blob.file.bytes</code></td>
+<td><code>268435456</code> (256 MiB)</td>
+<td>Target blob file size.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.memory.max.bytes</code></td>
+<td><code>2147483648</code> (2 GiB)</td>
+<td>Legacy key from the removed in-memory part-buffer layer; the buffer is RocksDB-backed (see <code>part.buffer.rocksdb.*</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced-rocksdb-tuning-metadata-index-store">Advanced RocksDB tuning (metadata index store)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.rocksdb.max.open.files</code></td>
+<td><code>256</code></td>
+<td>Max open SST file descriptors RocksDB caches. <code>-1</code> = unlimited.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.write.buffer.size</code></td>
+<td><code>16777216</code> (16 MiB)</td>
+<td>RocksDB write buffer per memtable. Smaller = less RSS; larger = fewer compactions.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.max.write.buffer.number</code></td>
+<td><code>2</code></td>
+<td>Max memtables kept in memory before writes stall waiting for a flush.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.target.file.size.base</code></td>
+<td><code>67108864</code> (64 MiB)</td>
+<td>Target size for L1 SST files (<code>target_file_size_base</code>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.block.size</code></td>
+<td><code>16384</code> (16 KiB)</td>
+<td>RocksDB data block (table block) size.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.block.cache.size</code></td>
+<td><code>33554432</code> (32 MiB)</td>
+<td>RocksDB block cache (LRU). Bump to 128+ MiB only on hosts with memory headroom.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rocksdb.bloom.filter.bits</code></td>
+<td><code>10</code></td>
+<td>Bits-per-key for the metadata-store bloom filter (~10 bits ≈ 1% false positives).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-data-node-configuration">3. Data Node Configuration</h2>
+<p>Data node only.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.data.storage.dirs</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-data</code></td>
+<td>Comma-separated local directories where the Data node stores object chunk/shard files. Multiple dirs on the same filesystem are counted once for capacity — use one directory per physical disk for capacity and parallel I/O.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.thread.pool.compute.size</code></td>
+<td><code>512</code></td>
+<td>Size of the Data node's compute/I/O thread pool (chunk read/write, EC encode/decode, encryption, compression).</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.kms.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/shannon-data-kms-rocksdb</code></td>
+<td>Local KMS keystore RocksDB cache. The Data node pulls KEKs from the leader on startup and caches them here.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.storage.chunk.compression.type</code></td>
+<td><code>NONE</code></td>
+<td>Codec the Data node applies to a chunk before writing it to disk, independent of the API-level <code>shannonstore.api.s3.object.compression.type</code>. Not present in the shipped <code>shannonstore.properties</code>, so it defaults to <code>NONE</code> unless set explicitly.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.storage.chunk.encryption.type</code></td>
+<td><code>NONE</code></td>
+<td>Encryption the Data node applies to a chunk before writing it to disk, independent of the API-level <code>shannonstore.api.s3.object.encryption.type</code>. Not present in the shipped <code>shannonstore.properties</code>, so it defaults to <code>NONE</code> unless set explicitly.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-logging-monitoring">4. Logging &amp; Monitoring</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.log.mode</code></td>
+<td><code>ASYNC_FILE</code></td>
+<td>Logging output mode (logback wiring). <code>ASYNC_FILE</code> = async logging to rolling files under <code>log.path</code>; <code>RING_BUFFER</code> = keep recent lines in memory for real-time <code>/admin/logs/tail</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.log.path</code></td>
+<td><code>${shannonstore.base.data.dir}/logs</code></td>
+<td>Base directory for rolling log files.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.prometheus.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether the API node exposes the Prometheus text-format <code>/metrics</code> endpoint.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metrics.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/shannon-metrics-rocksdb</code></td>
+<td>RocksDB store for collected time-series monitoring metrics.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metrics.retention.days</code></td>
+<td><code>30</code></td>
+<td>Retention window (days) for stored metrics before the cleanup job purges them.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.history.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/shannon-history-rocksdb</code></td>
+<td>RocksDB store for operational action/audit history (admin ops, repairs, rebalances, backups).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.history.retention.days</code></td>
+<td><code>365</code></td>
+<td>Retention window (days) for action-history entries.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metrics.collection.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>Period (seconds) between collections of system/performance metrics.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-disk-repair-configuration">5. Disk Repair Configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.repair.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the automatic disk repair service. When on, each API server periodically scans for shards on dead disks and reconstructs them via EC parity. Manual trigger is always available in the Admin UI.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.interval.seconds</code></td>
+<td><code>300</code></td>
+<td>Period (seconds) between disk-repair scan cycles when enabled.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.grace.period.seconds</code></td>
+<td><code>600</code></td>
+<td>Grace period (seconds) a disk may be missing before it is declared dead and its shards become eligible for reconstruction. Should exceed normal restart time.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.max.concurrent</code></td>
+<td><code>4</code></td>
+<td>Max shard-reconstruction operations running concurrently during repair.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.min.available.bytes</code></td>
+<td><code>104857600</code> (100 MiB)</td>
+<td>Minimum free space a candidate disk must have to be chosen as a reconstruction target.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.rebalance.enabled</code></td>
+<td><code>true</code></td>
+<td>Every repair cycle moves the shards of crowded parts (written while a node was down) to the slots a write would pick now, the same slots the chunk rebalancer uses.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.rebalance.max.per.cycle</code></td>
+<td><code>200</code></td>
+<td>Shard moves per repair cycle.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.repair.rebalance.max.shard.bytes</code></td>
+<td><code>268435456</code> (256 MiB)</td>
+<td>Larger shards are not moved.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5b-bitrot-scrubber-configuration">5b. Bitrot Scrubber Configuration</h2>
+<p>Periodically reads every chunk on disk and verifies its CRC32C against the checksum recorded at write time; mismatched shards are rebuilt from EC parity. The runtime on/off state is controlled from the Admin UI and persisted in <code>scrubber.state.file</code>; the <code>enabled</code> key only seeds the initial value when no state file exists.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.scrubber.enabled</code></td>
+<td><code>false</code></td>
+<td>Initial enabled state on first boot when no state file is present. Once toggled in the UI, that decision wins on later restarts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.scrubber.interval.seconds</code></td>
+<td><code>86400</code> (1 day)</td>
+<td>Interval (seconds) between automatic scrubber cycles when enabled. Lower values increase I/O pressure on Data nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.scrubber.rate.limit.chunks.per.second</code></td>
+<td><code>10</code></td>
+<td>Max chunks the scrubber fetches+verifies per second per API node.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.scrubber.max.concurrent</code></td>
+<td><code>2</code></td>
+<td>Worker threads the scrubber uses for verification and admin-triggered scans.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.scrubber.state.file</code></td>
+<td><code>${shannonstore.base.data.dir}/scrubber-state.json</code></td>
+<td>File where the runtime enabled/disabled toggle is persisted across restarts. The toggle is currently per-node, not cluster-wide.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5c-object-lifecycle-ilm-expiry-scanner">5c. Object Lifecycle (ILM) Expiry Scanner</h2>
+<p>Enforces S3 bucket lifecycle policies set via <code>PutBucketLifecycleConfiguration</code>. Like the scrubber and rebalance workers, the runtime on/off state is controlled from the Admin UI (<code>/admin/maintenance/lifecycle/enable</code>) and persisted to <code>lifecycle.scan.state.file</code>; the <code>enabled</code> key only seeds the initial value when no state file exists.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.lifecycle.scan.enabled</code></td>
+<td><code>false</code></td>
+<td>Initial enabled state on first boot when no state file is present.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.lifecycle.scan.state.file</code></td>
+<td><code>${shannonstore.base.data.dir}/lifecycle-state.json</code></td>
+<td>File where the runtime enabled/disabled toggle is persisted across restarts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.lifecycle.scan.interval.ms</code></td>
+<td><code>3600000</code> (1 h)</td>
+<td>Interval (ms) between lifecycle scan cycles. Each cycle lists objects matching configured lifecycle rules and expires/transitions them.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5d-bucket-replication-worker">5d. Bucket Replication Worker</h2>
+<p>Asynchronously copies objects from buckets that have a replication config (<code>PutBucketReplication</code> / <code>?replication</code>) to a destination bucket — another ShannonStore cluster, MinIO, or AWS S3 — the way MinIO bucket replication does. The runtime toggle is controlled from the Admin UI (<code>/admin/maintenance/replication/enable</code>, persisted and leader-proxied); the <code>enabled</code> key only seeds the initial value when no state file exists.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.replication.enabled</code></td>
+<td><code>false</code></td>
+<td>Initial enabled state on first boot when no state file is present.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.replication.state.file</code></td>
+<td><code>${shannonstore.base.data.dir}/replication-state.json</code></td>
+<td>File where the runtime enabled/disabled toggle is persisted across restarts.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.replication.scan.interval.ms</code></td>
+<td><code>60000</code> (1 min)</td>
+<td>Interval (ms) between replication cycles. Each cycle re-attempts any object whose <code>replicationStatus != COMPLETED</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5f-object-event-notifications">5f. Object Event Notifications</h2>
+<p>Per-node tuning of the <a href="../event-notifications/">event-notification dispatcher</a>. The
+targets and rules themselves are cluster-global and stored in the replicated bucket
+config (Admin UI → Event Notifications), <strong>not</strong> here.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.notification.queue.size</code></td>
+<td><code>10000</code></td>
+<td>Bounded in-memory dispatch queue per API node. When full, events are dropped (counted) rather than blocking the S3 request path.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.worker.threads</code></td>
+<td><code>4</code></td>
+<td>Worker threads draining the queue and delivering to webhook/Kafka targets.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.max.retries</code></td>
+<td><code>3</code></td>
+<td>Max delivery retries per event before it is counted as failed (<code>0</code> = no retry).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.retry.backoff.ms</code></td>
+<td><code>200</code></td>
+<td>Base backoff (ms) between delivery retries; exponential, capped at 5s.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.config.poll.seconds</code></td>
+<td><code>5</code></td>
+<td>How often (seconds) each node re-reads the replicated notification config so target/rule/enable changes take effect.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.bucket.config.rocksdb.path</code></td>
+<td><code>${shannonstore.base.data.dir}/s3-metadata/bucket-config-rocksdb</code></td>
+<td>Per-node RocksDB that durably holds ALL cluster-global bucket config (policy/CORS/lifecycle/tagging/object-lock/versioning/storage-classes/site-replication/notification) so it survives a full cluster restart.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5g-chunk-rebalance-worker">5g. Chunk Rebalance Worker</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.rebalance.enabled</code></td>
+<td><code>false</code></td>
+<td>Whether the rebalance worker is on the <strong>first</strong> time a node starts (no state file yet, or one that cannot be parsed). After that the toggle saved in <code>rebalance.state.file</code> from the admin UI decides. Before 1.1.0 this key was not read and the first-start state was always off.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rebalance.state.file</code></td>
+<td><code>${shannonstore.base.data.dir}/rebalance-state.json</code></td>
+<td>Where the runtime rebalance toggle is persisted (survives restart), one file per node.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.rebalance.interval.ms</code></td>
+<td><code>3600000</code></td>
+<td>How often the rebalance worker runs a cycle when it is enabled (ms).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-operational-tuning">6. Operational Tuning</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.message.handler.thread.pool.size</code></td>
+<td><code>48</code></td>
+<td>Threads processing inbound internal NIO messages (chunk/metadata/KMS RPCs from peers). In-code default <code>max(16, cores × 4)</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.handler.thread.pool.size</code></td>
+<td><code>16</code></td>
+<td>Threads running admin-triggered async tasks (repair/rebalance scans, backup/restore coordination).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.zk.probe.timeout.ms</code></td>
+<td><code>2000</code></td>
+<td>Connect + read timeout (ms) for each ZooKeeper server the admin <strong>Topology</strong> page asks for its status (<code>GET /admin/cluster/zookeeper</code>, the <code>srvr</code> four-letter command, plus <code>conf</code> for each server's id — whitelist it). Servers are asked in parallel, so a dead server costs one timeout; a server that does not answer in time is shown DOWN. See <a href="../../operations/operations/#zookeeper-in-the-topology-page">Cluster Operations → ZooKeeper in the Topology page</a>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.proxy.connect.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>TCP connect timeout (ms) when an API node proxies an admin write to the leader.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.proxy.read.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Read/response timeout (ms) for proxied admin-to-leader forwarding.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.logs.proxy.read.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Read timeout (ms) for proxying the <code>/admin/logs/tail</code> stream to a peer (kept low because log tail is interactive).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.logs.default.lines</code></td>
+<td><code>100</code></td>
+<td>Default number of trailing log lines returned by <code>/admin/logs/tail</code> when <code>?lines=</code> is omitted.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.cors.max.age.seconds</code></td>
+<td><code>86400</code> (24 h)</td>
+<td>Value sent in the CORS <code>Access-Control-Max-Age</code> header for admin API preflight requests.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.list.objects.max.keys</code></td>
+<td><code>1000</code></td>
+<td>Max object keys returned in a single ListObjects(V2) page; clients paginate via continuation tokens.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.write.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Per-connection write timeout (ms) for the internal NIO layer; a queued outbound message that can't flush within the window fails.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.connection.read.buffer.size</code></td>
+<td><code>1048576</code> (1 MiB)</td>
+<td>Per-connection heap read buffer for the internal NIO server, allocated per accepted connection. A message larger than this grows that connection's buffer to fit it and shrinks back afterwards.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.max.message.bytes</code></td>
+<td><code>536870912</code> (512 MiB)</td>
+<td>Largest single internal NIO message (header + body) a node accepts; larger frames are refused and the connection closed.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.io.slice.bytes</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Largest number of bytes passed to one socket read or write on node-to-node connections, and in data-node shard file reads. Whole-shard calls made the JDK copy multi-MiB buffers on every partial transfer and allocate uncached native buffers. API and Data nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.rpc.default.timeout.seconds</code></td>
+<td><code>30</code></td>
+<td>Default timeout (seconds) for a synchronous NIO <code>sendAndReceive</code> RPC when the caller specifies none.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.rpc.connect.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>TCP connect timeout (ms) for <code>NioRpcClient.connect()</code> when establishing an inter-node channel.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.rpc.connect.poll.sleep.ms</code></td>
+<td><code>100</code></td>
+<td>Poll/sleep granularity (ms) of the busy-wait loop while <code>NioRpcClient.connect()</code> waits for the channel.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.client.connect.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Connect timeout (seconds) used by the internal NIO client when opening a new outbound connection to a peer. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.nio.client.write.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Write timeout (seconds) used by the internal NIO client when sending a message to a peer. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.header.buffer.size</code></td>
+<td><code>65536</code> (64 KiB)</td>
+<td>Max buffer (bytes) for parsing an incoming HTTP request line + headers; larger header blocks are rejected.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.body.read.buffer.size</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Largest number of request-body bytes read from the socket in one call, straight into the handler's buffer. The former 8 KiB took about 2,000 reads for a 16 MiB PUT.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.response.stream.chunk.size</code></td>
+<td><code>8388608</code> (8 MiB)</td>
+<td>HTTP response streaming chunk size (bytes) for large S3 GETs.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.write.slice.bytes</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Largest slice of a response body handed to one socket write on the S3 port. The JDK caches a per-thread temporary direct buffer as large as the largest write. Writing whole multi-MiB bodies in one call therefore pinned that much native memory on every worker thread, and under large-GET load the API server was OOM-killed.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.keepalive.enabled</code></td>
+<td><code>true</code></td>
+<td>HTTP/1.1 persistent connections on the S3 port. A connection is kept only after a cleanly delimited response; <code>false</code> closes after every response.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.keepalive.idle.timeout.ms</code></td>
+<td><code>75000</code></td>
+<td>Closes an S3-port connection that is idle, or has not finished sending headers, for this long. Also the idle timeout of HTTP/2 connections with no active stream. Keep it above the nginx upstream <code>keepalive_timeout</code> and the SDK idle timeouts (60 s).</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.keepalive.max.drain.bytes</code></td>
+<td><code>1048576</code> (1 MiB)</td>
+<td>Unread request body the server reads and discards to keep a connection alive after an early response. A larger remainder closes the connection.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.max.connections</code></td>
+<td><code>0</code> (unlimited)</td>
+<td>Cap on open S3-port connections (HTTP/1.1 + HTTP/2). Beyond it, new connections are closed immediately.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.accept.backlog</code></td>
+<td><code>1024</code></td>
+<td>S3-port listen backlog. The JDK default is 50, and the OS caps it with <code>net.core.somaxconn</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http.header.initial.buffer.size</code></td>
+<td><code>4096</code> (4 KiB)</td>
+<td>Initial per-connection header buffer. It grows to <code>http.header.buffer.size</code> only when a request needs it.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.enabled</code></td>
+<td><code>true</code></td>
+<td>Serves HTTP/2 over clear text (h2c, prior knowledge) on the S3 port.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.h2c.upgrade.enabled</code></td>
+<td><code>true</code></td>
+<td>Honours HTTP/1.1 <code>Upgrade: h2c</code> for requests without a body.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.max.concurrent.streams</code></td>
+<td><code>128</code></td>
+<td><code>SETTINGS_MAX_CONCURRENT_STREAMS</code>. Excess streams are refused with <code>REFUSED_STREAM</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.initial.window.size</code></td>
+<td><code>1048576</code> (1 MiB)</td>
+<td><code>SETTINGS_INITIAL_WINDOW_SIZE</code>: request-body bytes per stream before credit is needed. Credit is returned only as the body is consumed.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.connection.window.size</code></td>
+<td><code>16777216</code> (16 MiB)</td>
+<td>Connection-level receive window: the bound on upload data buffered per HTTP/2 connection.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.max.frame.size</code></td>
+<td><code>16384</code></td>
+<td><code>SETTINGS_MAX_FRAME_SIZE</code> accepted (16384–16777215).</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.max.header.list.size</code></td>
+<td><code>65536</code></td>
+<td><code>SETTINGS_MAX_HEADER_LIST_SIZE</code>. Larger request headers get <code>431</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.header.table.size</code></td>
+<td><code>4096</code></td>
+<td>HPACK dynamic table size offered to the client's encoder.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.max.queued.write.bytes</code></td>
+<td><code>4194304</code> (4 MiB)</td>
+<td>Response bytes queued per HTTP/2 connection before writers wait for the socket.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.write.batch.bytes</code></td>
+<td><code>262144</code> (256 KiB)</td>
+<td>Response bytes one stream packs into a single queued buffer of consecutive DATA frames, as far as flow-control credit allows. Larger values mean fewer allocations on large GETs; smaller values interleave the streams of one connection more finely.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.write.staging.bytes</code></td>
+<td><code>524288</code> (512 KiB)</td>
+<td>Direct buffer an HTTP/2 connection copies frames into before writing them to the socket. Borrowed from a shared pool only while the connection has data to send.</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.write.staging.pool.max</code></td>
+<td><code>64</code></td>
+<td>Idle staging buffers kept for reuse across all HTTP/2 connections. Idle direct memory is bounded at this × <code>write.staging.bytes</code> (32 MiB).</td>
+</tr>
+<tr>
+<td><code>shannonstore.network.http2.stream.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>How long an HTTP/2 stream waits on its client (flow-control credit, socket drain, or request body) before it is reset.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.policy.pattern.cache.size</code></td>
+<td><code>10000</code></td>
+<td>Max entries in the IAM <code>PolicyEvaluator</code> regex-pattern cache; cleared and rebuilt when full.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.sts.default.session.duration.seconds</code></td>
+<td><code>3600</code></td>
+<td>Default STS session duration (seconds) when clients omit <code>DurationSeconds</code>. AWS-compatible range is [900, 43200].</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.rpc.read.timeout.seconds</code></td>
+<td><code>5</code></td>
+<td>Timeout (seconds) for a metadata GET RPC sent to the HRW-owning API node when the local node is not the owner.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.rpc.write.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Timeout (seconds) for a metadata WRITE/DELETE RPC forwarded to the HRW-owning primary. Longer than the read timeout because SYNC writes wait on replica ACKs.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.replication.mode</code></td>
+<td><code>PULL</code></td>
+<td>Metadata replication mode. <code>PULL</code> = primary acks immediately, replicas catch up (lowest latency, eventually consistent). <code>ASYNC_PUSH</code> = primary fans out off the hot path. <code>SYNC</code> = primary waits for every replica ACK (strong consistency, highest tail latency).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.replication.factor</code></td>
+<td><code>2</code></td>
+<td>HRW replication factor <em>R</em> for metadata. Each key is owned by the top-<em>R</em> API nodes by HRW score. <code>R=1</code> = no replication; <code>R=2</code> is the safe default.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.rocksdb.shards</code></td>
+<td><code>16</code></td>
+<td>Number of RocksDB sub-stores backing the metadata index; 65,536 vbuckets are split evenly across them. Must evenly divide 65,536. <strong>Changing this in a live deployment requires data migration.</strong></td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.rocksdb.dirs</code></td>
+<td><em>(empty)</em></td>
+<td><em>Optional.</em> Comma-separated disk paths the metadata shards are striped across. Empty → use the single <code>index.rocksdb.path</code>. Multiple paths → shard <em>i</em> lives at <code>dirs[i % len]/shard-i/</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.reconcile.enabled</code></td>
+<td><code>false</code></td>
+<td>Enable the reconciliation sweep that deletes local metadata copies left on a node no longer an HRW owner (akin to <code>nodetool cleanup</code>). Opt in once the cluster is stable.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.reconcile.interval.seconds</code></td>
+<td><code>300</code></td>
+<td>Reconciliation sweep period (seconds). Minimum 30s.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.reconcile.warmup.seconds</code></td>
+<td><code>60</code></td>
+<td>Wait after cluster-ready before the first sweep, giving bootstrap snapshots time to land.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.reconcile.max.deletions.per.cycle</code></td>
+<td><code>1000</code></td>
+<td>Hard cap on entries deleted per cycle, bounding blast radius if HRW returns a wrong answer.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.reconcile.dry.run</code></td>
+<td><code>false</code></td>
+<td>When true, the sweep logs what it would delete but deletes nothing — useful for verifying ownership math first.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.latest.cache.size</code></td>
+<td><code>100000</code></td>
+<td>Max entries in the in-memory "latest version" metadata cache. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.rocksdb.sync.writes</code></td>
+<td><code>false</code></td>
+<td>Whether metadata RocksDB writes call <code>fsync</code> synchronously (<code>WriteOptions.setSync</code>). Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.pull.interval.ms</code></td>
+<td><code>500</code></td>
+<td>Poll interval (ms) for a follower pulling metadata changes from the owning node under <code>PULL</code> replication mode. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.pull.batch.size</code></td>
+<td><code>1000</code></td>
+<td>Max metadata change-log entries fetched per pull request. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.changelog.capacity</code></td>
+<td><code>10000</code></td>
+<td>Max entries retained in the in-memory metadata change-log ring buffer that pull-mode followers read from. Not present in the shipped <code>shannonstore.properties</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.peer.fetch.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Timeout (seconds) when an API node fetches a not-yet-flushed multipart part from the peer that buffered it.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.sync.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>Period (seconds) of the background IAM sync loop pulling the latest IAM bundle from the leader.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.sync.min.interval.ms</code></td>
+<td><code>30000</code></td>
+<td>Minimum spacing (ms) between successive IAM syncs (rate-limit guard).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.reload.retry.sleep.ms</code></td>
+<td><code>500</code></td>
+<td>Sleep (ms) between retries when a follower reloads the IAM bundle from the cluster.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.kms.restore.retry.sleep.ms</code></td>
+<td><code>500</code></td>
+<td>Sleep (ms) between retries when restoring the KMS keystore from the cluster at startup.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.metadata.poll.sleep.ms</code></td>
+<td><code>300</code></td>
+<td>Poll sleep (ms) while a large-object streaming read waits for the object's metadata to become available.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.decoded.part.cache.bytes</code></td>
+<td><code>33554432</code> (32 MiB)</td>
+<td>Total-bytes ceiling for the decoded-part LRU cache (<code>BoundedBytesLruCache</code>). Bounded by bytes, not count, since a single decoded segment can be tens of MB.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.node.discovery.retry.sleep.ms</code></td>
+<td><code>1000</code></td>
+<td>Sleep (ms) between node-discovery retries while an API node waits for cluster membership at startup.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.node.discovery.max.retries</code></td>
+<td><code>5</code></td>
+<td>Max node-discovery retry attempts before proceeding with rebalance bootstrap.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.key.sync.retry.count</code></td>
+<td><code>3</code></td>
+<td>Retry attempts a replica makes when syncing a missing KMS key from the source node.</td>
+</tr>
+<tr>
+<td><code>shannonstore.kms.key.sync.retry.sleep.ms</code></td>
+<td><code>2000</code></td>
+<td>Sleep (ms) between KMS key-sync retry attempts on a replica.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metrics.retention.cleanup.interval.hours</code></td>
+<td><code>12</code></td>
+<td>How often (hours) the metrics retention cleanup job runs to purge samples older than <code>metrics.retention.days</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.log.ring.buffer.capacity</code></td>
+<td><code>1000</code></td>
+<td>Capacity (recent log lines) of the in-memory ring buffer feeding <code>/admin/logs/tail</code>. Only material when <code>log.mode=RING_BUFFER</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.startup.leader.wait.sleep.ms</code></td>
+<td><code>1000</code></td>
+<td>Data node: sleep (ms) between polls while waiting for an API leader at startup. <strong>Caveat:</strong> in-code default is 500; the file sets 1000.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.disk.info.refresh.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>Data node: period (seconds) for recomputing per-disk <code>DiskInfo</code> and refreshing the payload advertised in ZooKeeper.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s3-backup">S3 Backup</h2>
+<p>Most operators set the runtime backup values (enabled, endpoint, bucket, keys) from the Admin UI; those are persisted on the leader and override the keys below, which only control the backup loop's internals.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.backup.tick.interval.seconds</code></td>
+<td><code>60</code></td>
+<td>How often (seconds) the backup ticker wakes to evaluate (interval, leader, enabled).</td>
+</tr>
+<tr>
+<td><code>shannonstore.backup.history.cap</code></td>
+<td><code>200</code></td>
+<td>Cap on the in-memory recent-history list shown in the Admin UI. The S3-side history index is independent and trimmed by retention days.</td>
+</tr>
+<tr>
+<td><code>shannonstore.backup.rpc.timeout.ms</code></td>
+<td><code>1800000</code> (30 min)</td>
+<td>Per-data-node fan-out timeout (ms) for a backup run request; long because a full snapshot of a chunk store can take a while.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="keys-added-in-110">Keys added in 1.1.0</h3>
+<p>These values were fixed in the code before 1.1.0. Each default is the value that was built in, so an
+upgraded cluster behaves the same until a key is changed.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.network.bind.address</code></td>
+<td>(empty)</td>
+<td>Address the S3 port and the node-to-node port listen on. Empty = every interface. Set it to one of the host's addresses (or its name) to keep these ports off the other interfaces; clients and peers must then use that address. Applies to API and data nodes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.bind.address</code></td>
+<td>(empty)</td>
+<td>Address the Admin REST/UI port listens on. Empty = every interface.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.netty.boss.threads</code></td>
+<td><code>1</code></td>
+<td>Accept threads of the Admin port.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.admin.netty.worker.threads</code></td>
+<td><code>0</code></td>
+<td>I/O threads of the Admin port. <code>0</code> = Netty's default (2 × cores).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.region</code></td>
+<td><code>us-east-1</code></td>
+<td>Region name the S3 API reports (<code>x-amz-bucket-region</code>, <code>GetBucketLocation</code>, event records). Clients that verify the bucket region must be configured with the same name.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.presigned.clock.skew.ms</code></td>
+<td><code>60000</code></td>
+<td>How far a presigned URL's start time may lie in the future before it is refused.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.s3.get.part.fetch.max.attempts</code></td>
+<td><code>5</code></td>
+<td>Attempts to read one part of an object during GET before the request fails.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.metadata.replication.async.threads</code></td>
+<td><code>4</code></td>
+<td>Threads that push metadata changes to replicas in the asynchronous replication modes.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.rocksdb.max.open.files</code></td>
+<td><code>32</code></td>
+<td><code>max_open_files</code> of the part buffer's RocksDB. <code>-1</code> = unlimited.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.part.buffer.flushed.cleanup.grace.ms</code></td>
+<td><code>60000</code></td>
+<td>Time between a part reaching the data nodes and its buffered copy being deleted. Too short can fail a GET that started on the buffered copy.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.placement.min.available.bytes</code></td>
+<td><code>104857600</code></td>
+<td>A disk with less free space than this is not chosen for new shards.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.tiering.cleanup.max.attempts</code></td>
+<td><code>6</code></td>
+<td>Attempts to delete the hot copy of an object after it moved to a colder tier.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.tiering.cleanup.backoff.base.ms</code></td>
+<td><code>5000</code></td>
+<td>First delay between those attempts; it doubles each time.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.iam.access.key.jwt.default.lifetime.ms</code></td>
+<td><code>31536000000</code></td>
+<td>Lifetime of the token inside a downloaded access-key file when none is given (365 days).</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.kafka.max.block.ms</code></td>
+<td><code>10000</code></td>
+<td>Kafka event target: how long a send may block waiting for metadata or buffer space.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.kafka.request.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Kafka event target: broker request timeout.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.kafka.delivery.timeout.ms</code></td>
+<td><code>15000</code></td>
+<td>Kafka event target: total time allowed for one record, retries included.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.kafka.send.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Kafka event target: how long the dispatcher waits for the send result.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.notification.kafka.close.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Kafka event target: how long closing the producer may take.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.hrw.status.cache.ms</code></td>
+<td><code>30000</code></td>
+<td>How long an API node reuses the entry counts shown on the admin HRW page. Computing them scans the node's whole metadata index. <code>0</code> = scan on every request.</td>
+</tr>
+</tbody>
+</table>
+<p>1.1.0 also applies keys that existed but were not read everywhere: the inter-node socket buffers
+(<code>shannonstore.network.socket.send.buffer</code> / <code>recv.buffer</code>) on listening sockets, and on data nodes the
+NIO write timeout, the NIO client timeouts, the log ring-buffer capacity and the KMS key sync retries.</p>
+<hr />
+<h2 id="7-bootstrap-restore-loops">7. Bootstrap / Restore Loops</h2>
+<p>Knobs for the startup-time loops that pull IAM/KMS state from the leader and poll for cluster readiness.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shannonstore.api.iam.reload.max.attempts</code></td>
+<td><code>60</code></td>
+<td>Max attempts a follower API node makes to pull the IAM bundle from the leader before continuing with local state.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.kms.restore.max.attempts</code></td>
+<td><code>60</code></td>
+<td>Max attempts a follower API node makes to pull the KMS keystore from the leader before continuing. Pair with <code>kms.restore.retry.sleep.ms</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.ready.poll.interval.ms</code></td>
+<td><code>500</code></td>
+<td>How often (ms) the cached cluster-ready ZK flag is refreshed.</td>
+</tr>
+<tr>
+<td><code>shannonstore.api.cluster.leader.poll.sleep.ms</code></td>
+<td><code>200</code></td>
+<td>Sleep (ms) between bootstrap leader-detection polls during <code>ClusterManager</code> startup (capped by <code>cluster.leader.election.timeout.ms</code>).</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.startup.leader.ready.poll.sleep.ms</code></td>
+<td><code>500</code></td>
+<td>Data node: sleep (ms) between polls of the cluster-ready/leader ZK flag before pulling the KMS keystore. Floored at 50 ms in code.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.kms.pull.max.attempts</code></td>
+<td><code>60</code></td>
+<td>Data node: max attempts to fetch the KMS keystore from the leader at startup. Pair with <code>data.startup.leader.wait.sleep.ms</code>.</td>
+</tr>
+<tr>
+<td><code>shannonstore.data.kms.pull.rpc.timeout.seconds</code></td>
+<td><code>5</code></td>
+<td>Data node: per-attempt RPC timeout (seconds) for the startup KMS pull.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hot-reload-vs-restart">Hot-reload vs restart</h2>
+<p>Most keys take effect at process start. A small subset is mutable at runtime through the Admin UI / Admin REST, and persisted so the change survives restart:</p>
+<table>
+<thead>
+<tr>
+<th>Key area</th>
+<th>Mutable at runtime?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maintenance mode</td>
+<td>yes</td>
+<td>Admin UI / admin REST</td>
+</tr>
+<tr>
+<td>Bitrot scrubber enable / pause</td>
+<td>yes</td>
+<td>Admin UI toggle (per-node, persisted to <code>scrubber.state.file</code>)</td>
+</tr>
+<tr>
+<td>Disk-repair manual trigger</td>
+<td>yes</td>
+<td>Admin UI</td>
+</tr>
+<tr>
+<td>S3 backup schedule / target</td>
+<td>yes</td>
+<td>Admin UI (persisted on the leader, overrides the file keys)</td>
+</tr>
+<tr>
+<td>EC scheme, ports, ZK topology, KMS master key</td>
+<td>no</td>
+<td>restart required</td>
+</tr>
+</tbody>
+</table>
+<p>A live cluster's storage layout and addressing should not change without an explicit deploy; everything that's a <em>policy</em> (when to scrub, when to back up) responds to operator judgement without a restart.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../../installation/installation/">Download &amp; Install</a> — the bootstrap path that consumes these keys.</li>
+<li><a href="../../installation/getting-started/">Getting Started</a> — first bucket, key, and object.</li>
+<li><a href="../performance/">Performance Optimization</a> — the runtime knobs that shape latency and throughput.</li>
+<li><a href="../kms/">Encryption &amp; Key Management</a> — the master-key requirement and rotation flow.</li>
+<li><a href="../monitoring/">Monitoring &amp; Metrics</a> — the metrics surfaces produced by the keys in the metrics section.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "2.2.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
