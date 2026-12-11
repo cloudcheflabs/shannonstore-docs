@@ -3112,6 +3112,11 @@ config (Admin UI → Event Notifications), <strong>not</strong> here.</p>
 <td>Default STS session duration (seconds) when clients omit <code>DurationSeconds</code>. AWS-compatible range is [900, 43200].</td>
 </tr>
 <tr>
+<td><code>shannonstore.api.sts.session.policy.max.chars</code></td>
+<td><code>2048</code></td>
+<td>Largest inline session policy (<code>Policy</code> of <code>AssumeRole</code>) accepted, in characters. A longer one is refused with <code>PackedPolicyTooLarge</code>. 2048 is the AWS limit; raise it only for a catalog that sends longer policies. Added in 1.1.0.</td>
+</tr>
+<tr>
 <td><code>shannonstore.api.metadata.rpc.read.timeout.seconds</code></td>
 <td><code>5</code></td>
 <td>Timeout (seconds) for a metadata GET RPC sent to the HRW-owning API node when the local node is not the owner.</td>

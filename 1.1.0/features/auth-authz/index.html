@@ -1220,6 +1220,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="STS temporary credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-policies-credential-vending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session policies (credential vending)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2003,19 +2020,94 @@
 <p>Lifetime rules:</p>
 <ul>
 <li><code>DurationSeconds</code> defaults to <code>shannonstore.api.sts.default.session.duration.seconds</code> (3600) when omitted, and is always clamped to the AWS-compatible range <code>[900, 43200]</code> seconds regardless of what the client requests.</li>
-<li>The temp credential is bound to the <em>parent</em> access key — every S3 call must carry the security token and the parent's authorizations propagate.</li>
+<li>The temp credential is bound to the <em>parent</em> access key — every S3 call must carry the security token, and the request is judged with the parent's authorizations, narrowed by the session policy when one was passed (below).</li>
 <li>A cleanup thread evicts expired temp credentials every <code>cleanupIntervalMs</code>.</li>
 <li>Temp creds are excluded from regular at-rest persistence by default but ride the IAM sync snapshot so other API nodes see them quickly.</li>
 </ul>
 <p>The STS path is pre-synced — the credentials are pushed to peer API nodes <em>before</em> the response goes back to the client. This avoids the race where a worker hands the freshly issued ASIA to a co-process that hits a different API node before the credential has propagated.</p>
+<h3 id="session-policies-credential-vending">Session policies (credential vending)</h3>
+<p><code>AssumeRole</code> — and the federated <code>AssumeRoleWithWebIdentity</code> / <code>AssumeRoleWithSAML</code> / <code>AssumeRoleWithLDAPIdentity</code> — accept the
+<code>Policy</code> parameter: an inline policy document that limits what the issued credentials may do. This is how a catalog
+(Apache Polaris, for example) hands a query engine credentials for one table's path and nothing else.</p>
+<p>A request made with such credentials is allowed only when <strong>both</strong> hold:</p>
+<ol>
+<li>the identity behind them is allowed (the parent access key's user policies, or the bucket policy), and</li>
+<li>the session policy allows it.</li>
+</ol>
+<p>A <code>Deny</code> in the session policy always wins. The session policy can only narrow — an allow-all session policy gives the
+session exactly the parent's permissions, never more.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2012-10-17&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;s3:GetObject&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;s3:PutObject&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;s3:DeleteObject&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:s3:::lake/warehouse/sales/orders/*&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;s3:ListBucket&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:s3:::lake&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">      </span><span class="nt">&quot;Condition&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;StringLike&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;s3:prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;warehouse/sales/orders/*&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;s3:GetBucketLocation&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:s3:::lake&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">}</span>
+</code></pre></div>
+<p>With this policy the session reads, writes and lists under <code>warehouse/sales/orders/</code> and is answered <code>403 AccessDenied</code>
+for another table's path, for a listing of the whole bucket or of a parent prefix, for another bucket, and for every
+bucket-level change.</p>
+<p>What a session policy may contain:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Effect</code></td>
+<td><code>Allow</code>, <code>Deny</code></td>
+</tr>
+<tr>
+<td><code>Action</code> / <code>NotAction</code></td>
+<td>S3 action names, <code>*</code> and <code>?</code> wildcards, matched without regard to case</td>
+</tr>
+<tr>
+<td><code>Resource</code> / <code>NotResource</code></td>
+<td><code>arn:aws:s3:::bucket</code>, <code>arn:aws:s3:::bucket/key</code>, <code>*</code> and <code>?</code> wildcards</td>
+</tr>
+<tr>
+<td><code>Condition</code></td>
+<td><code>StringEquals</code>, <code>StringLike</code>, <code>StringNotEquals</code>, <code>StringNotLike</code>, each also as <code>…IfExists</code>, on the keys <code>s3:prefix</code> and <code>s3:delimiter</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rules worth knowing:</p>
+<ul>
+<li><strong>Listings.</strong> <code>s3:prefix</code> is the <code>prefix</code> parameter of ListObjects, ListObjectVersions and ListMultipartUploads. A
+  listing sent without a prefix asks for the whole bucket and is treated as the empty prefix, so it does not pass a
+  condition that names a path. <code>HeadBucket</code> is judged as <code>s3:ListBucket</code> but carries no prefix, so an <code>Allow</code> that
+  depends on <code>s3:prefix</code> does not permit it.</li>
+<li><strong>Multi-object delete.</strong> Each key is judged separately. Keys outside the policy come back as <code>AccessDenied</code> entries
+  in the response and the others are deleted.</li>
+<li><strong>Copies.</strong> <code>CopyObject</code> and <code>UploadPartCopy</code> need <code>s3:PutObject</code> on the destination <strong>and</strong> <code>s3:GetObject</code> on the
+  source — for permanent access keys as well as for sessions.</li>
+<li><strong>A policy that cannot be enforced is refused, not ignored.</strong> A document that is not a valid policy is answered
+  <code>400 MalformedPolicyDocument</code>; one longer than <code>shannonstore.api.sts.session.policy.max.chars</code> (2048, the AWS limit)
+  <code>400 PackedPolicyTooLarge</code>; <code>PolicyArns</code> (managed policies, which do not exist here) <code>400 InvalidParameterValue</code>.</li>
+<li><strong>Unknown conditions narrow.</strong> A statement with a condition operator or key outside the table above is skipped when
+  it is an <code>Allow</code> and applied when it is a <code>Deny</code>.</li>
+<li><strong>Roles.</strong> There are no IAM roles or trust policies. <code>RoleArn</code> is accepted and echoed in the response; the session
+  always belongs to the access key that signed the call. Temporary credentials cannot call <code>AssumeRole</code> themselves.</li>
+</ul>
+<p>The admin API lists each live session with <code>scoped</code> and, for a scoped one, its <code>sessionPolicy</code>
+(<code>GET /admin/sts/sessions</code>).</p>
 <h2 id="s3-authorization-flow">S3 authorization flow</h2>
 <p>Authentication establishes <em>who</em>. Authorization decides <em>what</em>. Every authenticated S3 request is mapped to an <code>(Action, ResourceArn)</code> pair using the URI dispatch table:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>   PUT  /lake/data.parquet                  →  s3:PutObject       arn:aws:s3:::lake/data.parquet
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>   PUT  /lake?versioning                   →  s3:PutBucketVersioning arn:aws:s3:::lake
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>   GET  /lake?list-type=2&amp;prefix=etl/      →  s3:ListBucket      arn:aws:s3:::lake
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>   POST /lake?delete                       →  s3:DeleteObject    arn:aws:s3:::lake
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>   DELETE /lake/data.parquet               →  s3:DeleteObject    arn:aws:s3:::lake/data.parquet
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>   DELETE /lake/x?uploadId=abc             →  s3:AbortMultipartUpload arn:aws:s3:::lake/x
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>   PUT  /lake/data.parquet                  →  s3:PutObject       arn:aws:s3:::lake/data.parquet
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>   PUT  /lake?versioning                   →  s3:PutBucketVersioning arn:aws:s3:::lake
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>   GET  /lake?list-type=2&amp;prefix=etl/      →  s3:ListBucket      arn:aws:s3:::lake
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>   POST /lake?delete                       →  s3:DeleteObject    arn:aws:s3:::lake
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>   DELETE /lake/data.parquet               →  s3:DeleteObject    arn:aws:s3:::lake/data.parquet
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>   DELETE /lake/x?uploadId=abc             →  s3:AbortMultipartUpload arn:aws:s3:::lake/x
 </code></pre></div>
 <p>The pair is evaluated by <code>PolicyEvaluator.evaluate()</code> against the union of policies attached to the caller's user and groups. Decision rules:</p>
 <ul>
@@ -2029,18 +2121,18 @@
 <p>The Admin REST login response carries both the legacy ShannonStore keys (used by the Admin UI) and the cross-product convention keys other CCL products (ontul, chango, kiok, neorunbase) consume. The same JWT appears under both <code>token</code> and <code>accessToken</code>; the user id appears under both <code>userId</code> and <code>username</code>. Either set of keys is acceptable in the request body (<code>userId</code> <em>or</em> <code>username</code> for the login form). This makes ShannonStore's auth surface a superset of the AWS-style shape every CCL tool already understands, so cross-product credential sweepers (e.g. chango's admin-credentials-sweeper) drive ShannonStore without per-product special cases.</p>
 <h2 id="diagnostics">Diagnostics</h2>
 <p>When a SigV4 request fails validation, the API server log dumps the inputs the validator used:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>SigV4 MISMATCH: computed=… provided=…
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>SigV4 canonicalRequest:
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>   PUT
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>   /lake/year%3D2026/month%3D05/file.parquet
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>   …
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>SigV4 stringToSign:
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>   AWS4-HMAC-SHA256
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>   20260507T000000Z
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>   …
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>SigV4 signedHeaders=host;x-amz-content-sha256;x-amz-date, method=PUT, uri=…, queryString=…
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>SigV4 payloadHash=UNSIGNED-PAYLOAD
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>SigV4 headers passed: {host=…, x-amz-date=…, …}
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>SigV4 MISMATCH: computed=… provided=…
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>SigV4 canonicalRequest:
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>   PUT
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>   /lake/year%3D2026/month%3D05/file.parquet
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>   …
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>SigV4 stringToSign:
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>   AWS4-HMAC-SHA256
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>   20260507T000000Z
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>   …
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>SigV4 signedHeaders=host;x-amz-content-sha256;x-amz-date, method=PUT, uri=…, queryString=…
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>SigV4 payloadHash=UNSIGNED-PAYLOAD
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>SigV4 headers passed: {host=…, x-amz-date=…, …}
 </code></pre></div>
 <p>Reproduce the canonical request on the SDK side and diff line-by-line — the first difference is the cause. Common culprits in the wild are clock skew (the SDK's <code>x-amz-date</code> differs from the server's by more than five minutes), path re-encoding (the SDK or a proxy in front of ShannonStore re-encoded a partition path), and missing signed headers (a request-id-injecting proxy added a header the SDK didn't include in <code>SignedHeaders</code>).</p>
 <h2 id="see-also">See also</h2>

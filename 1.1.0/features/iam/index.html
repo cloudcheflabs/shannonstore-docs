@@ -1920,7 +1920,7 @@
 <h3 id="sts-temporary-credentials-asia">STS temporary credentials (<code>ASIA…</code>)</h3>
 <p>Short-lived credentials minted by <code>AssumeRole</code>-style STS flow. Distinct prefix (<code>ASIA</code>) so the dispatch path treats them differently:</p>
 <ul>
-<li>Each temp credential is bound to a parent (long-lived) access key — the parent's authorizations are inherited.</li>
+<li>Each temp credential is bound to a parent (long-lived) access key — the parent's authorizations are inherited, and narrowed by the <a href="../auth-authz/#session-policies-credential-vending">session policy</a> when <code>AssumeRole</code> was called with one.</li>
 <li>The S3 dispatch requires the matching <code>x-amz-security-token</code> on every request; missing or wrong token → 401.</li>
 <li>Lifetime is bounded by <code>shannonstore.api.sts.default.session.duration.seconds</code> (default per <code>ApiConfig</code>); the cleanup thread evicts expired entries every <code>cleanupIntervalMs</code>.</li>
 <li>Temp creds are excluded from on-disk persistence by default but are included in the sync snapshot so an STS session minted on one API node can authenticate on another (subject to clock-skew tolerance).</li>
