@@ -50,6 +50,16 @@ to persist; your directory is the record. Creating an account for each person wh
 ever signed in would put them all in the IAM list and in the replicated snapshot,
 and removing them from the directory would leave the copy behind.
 
+### Names that belong to a local account
+
+A federated name that is also the name of a local IAM user of the cluster (compared without
+regard to case) is **refused**: the console sign-in fails with a message saying so, and
+`AssumeRoleWithWebIdentity` / `AssumeRoleWithSAML` / `AssumeRoleWithLDAPIdentity` answer
+`403 AccessDenied`. A session under that name would be taken for the local account by everything
+that goes by name (the account's own keys, audit records), while being a different person.
+Sign in with the local account's password instead, or have an administrator rename or remove the
+local account. Releases before 1.1.0 issued the session.
+
 ### Group mapping
 
 ```properties
