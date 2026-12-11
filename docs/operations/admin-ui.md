@@ -62,8 +62,10 @@ The cluster's nodes, fault domains and ZooKeeper ensemble, refreshed every 5 sec
 - **API Servers** — node id, address, topology labels, S3 and admin ports, and a *MAINTENANCE* tag
   while maintenance mode is on.
 - **Data Nodes** — node id, address, labels, total capacity and per-disk usage.
-- **Logs** (administrators) — opens the **Log Stream** of that node: the last 100 lines, then new lines
-  every 2 seconds. **LIVE / PAUSED** stops and resumes streaming, the refresh button reloads from the
+- **Logs** (administrators) — opens the **Log Stream** of that node: about the last 100 lines, then new lines
+  every 2 seconds. **Load earlier lines** reloads the view from further back (about the last 500, then
+  2,000, then 10,000 lines); anything older is in the log file on the node. The header says how far back
+  the view reaches, and when older lines were dropped from it while streaming. **LIVE / PAUSED** stops and resumes streaming, the refresh button reloads from the
   start, **X** closes. Data-node logs are fetched over the internal NIO channel.
 - **ZooKeeper** — every server in `shannonstore.zk.connect` with its role (leader / follower /
   standalone / observer), version, connections, latency, zxid and status, the **Quorum OK / No Quorum**
@@ -90,6 +92,9 @@ How metadata ownership is spread over the API nodes by rendezvous hashing.
   **Enable Sweep / Disable Sweep** and **Trigger Cycle Now** (administrators) apply to **every** API node.
   *DRY-RUN* means the cluster only logs what it would delete.
 - **Refresh** reloads everything.
+- The per-node entry counts come from a scan of that node's metadata index, which the node reuses for
+  `shannonstore.api.hrw.status.cache.ms` (30 seconds by default). A change can therefore take that long
+  to show; **Trigger Cycle Now** makes the node count again.
 
 ## Object Store
 
@@ -97,6 +102,8 @@ A browser over buckets and objects.
 
 **Buckets (left column)**
 
+- Buckets are listed 25 at a time in name order, with **Previous / Next** and *Showing a–b of n buckets*.
+  **Search buckets** filters by any part of the name on the server, so it finds buckets on other pages.
 - Each bucket shows its object count and size, and a *Versioning* badge when versioning is on. Counts are
   exact: each API node counts the objects it is the HRW primary for and the console sums them.
 - **New Bucket** opens *Provision New Bucket*: a name that follows the S3 rules (3–63 characters,
@@ -109,6 +116,11 @@ A browser over buckets and objects.
 
 - Objects are shown as folders and files by `/` in the key. Click a folder to open it; the breadcrumb and
   the `..` row go back up.
+- A folder is loaded 200 entries at a time, in key order. **Load more** fetches the next 200; the header
+  shows how many entries are on screen and whether more follow.
+- **Filter by name prefix** lists only the entries of the current folder whose name starts with the text.
+  It is applied on the server, so it reaches entries that are not loaded yet. Opening another folder
+  clears it.
 - **Upload** sends one or more files into the current folder (`POST /admin/browser/upload/...`), with the
   same encryption, compression and erasure coding as an S3 `PutObject`. The size is limited by
   `shannonstore.api.network.http.max.content.length` (256 MiB by default); use an S3 client for large objects.
@@ -132,6 +144,10 @@ A browser over buckets and objects.
 ## Identity Control
 
 Users, groups, policies and STS sessions. Non-administrators see only their own user.
+
+Every tab has a **Search** box and shows its list a page at a time (25 rows, 10 policy cards) in name
+order, with *Showing a–b of n* and **Previous / Next**. A search starts again from the first page. The
+drop-downs in the side panels (groups, policies, access keys) always offer the whole list.
 
 **Users**
 
@@ -278,7 +294,8 @@ Backs up the whole cluster state to an external S3 target and restores it ([Back
 - **Backup now** starts a backup on the leader and returns at once; the run appears under *In progress*
   and then in **History**.
 - **History** — each run's time, trigger (manual, scheduled, cron), status, files, uploaded and reused
-  bytes. **Restore** on an OK run stages that backup on the leader and every data node in the background;
+  bytes, newest first, 20 runs a page with **Previous / Next**. The leader remembers the last
+  `shannonstore.backup.history.cap` runs (200 by default) since it started. **Restore** on an OK run stages that backup on the leader and every data node in the background;
   when staging finishes the report shows per-node results. The restored state takes effect on the next
   restart of the API servers and data nodes.
 
