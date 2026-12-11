@@ -85,6 +85,20 @@ What was issued to an account stops working when the account's standing changes,
   and the bearer token returned when the key was created. That token is not a login session, so a
   password change does not end it.
 
+Limits to know:
+
+- **Logout and refresh are per API node.** The list of logged-out access tokens and the refresh
+  tokens live in the memory of the node that issued them. Behind a load balancer, an access token
+  that was logged out is still accepted by the other API nodes until it expires (15 minutes by
+  default), and a refresh token is honoured only by the node that issued it; both are lost when
+  that node restarts. A password change or a deleted user, by contrast, takes effect on every node.
+- **A federated (SSO) console session is not re-checked against the directory.** It lasts until its
+  access token expires (15 minutes by default) and has no refresh token, so disabling someone in
+  the identity provider takes effect at their next sign-in, not immediately.
+- **Ending sessions goes by the clock of the node that handled the change.** Keep the nodes'
+  clocks in sync; a session issued on a node whose clock runs ahead can outlive a password change
+  by that difference.
+
 The very first start materializes `admin / admin` with `requirePasswordChange = true`. While the flag is set, **every privileged path returns 403** — admin UI navigation, IAM mutation, access-key issuance, even the S3 control plane through the admin REST. The only callable endpoint is `POST /admin/auth/change-password`, which clears the flag once the caller proves they know the current password and supplies a new one that differs from it.
 
 See [Admin Password Recovery](admin-password-recovery.md) for the out-of-band recovery channel when the admin password is forgotten.
