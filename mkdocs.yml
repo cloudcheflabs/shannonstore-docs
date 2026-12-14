@@ -59,6 +59,7 @@ nav:
       - "Admin Password Recovery": features/admin-password-recovery.md
       - "Disk Repair Service": features/disk-repair.md
       - "Monitoring & Metrics": features/monitoring.md
+      - "OpenTelemetry Export": features/telemetry-export.md
       - "Metadata Management": features/metadata-management.md
       - "Multi-Disk Storage": features/multi-disk-storage.md
       - "Performance Optimization": features/performance.md
